@@ -1,4 +1,8 @@
-/* global */
+
+/* ==================================================
+   1. GLOBAL SETTINGS
+   ================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -10,21 +14,15 @@ body {
     color: white;
 }
 
-/* background with image */
-.first-background {
-    background-image: url("../images/background-cinema.png");
-    background-size: cover;
-    background-position: center;
-}
 
-/* containers to unify their sizes */
+/* ==================================================
+   2. SHARED WEBSITE STYLES
+   ================================================== */
 
-.first-top{
-    width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding-left: 24px;
-}
+
+/* --------------------------------------------------
+   2.1 Shared Container Dimensions
+   -------------------------------------------------- */
 
 .header-container, .first-bottom-container {
     width: 100%;
@@ -33,7 +31,11 @@ body {
     padding-left: 24px;
 }
 
-/* header */
+
+/* --------------------------------------------------
+   2.2 Header
+   -------------------------------------------------- */
+
 .site-header {
     padding-top: 24px;
 }
@@ -50,10 +52,14 @@ body {
     height: auto;
 }
 
-/* navigation */
+
+/* --------------------------------------------------
+   2.3 Navigation Bar
+   -------------------------------------------------- */
+
 nav {
     grid-column: 2;
-    background-color: rgba(12, 27, 80, 0.813);
+    background-color: white;
     border-radius: 30px;
     padding: 16px 28px;
 }
@@ -70,7 +76,7 @@ nav {
 }
 
 .nav-links a {
-    color: white;
+    color: rgb(0, 5, 105);
     text-decoration: none;
     font-size: 16px;
     font-weight: 600;
@@ -82,10 +88,62 @@ nav {
     text-underline-offset: 8px;
 }
 
-/* hero text*/
+
+/* --------------------------------------------------
+   2.4 Footer
+   -------------------------------------------------- */
+
+.footer-organizer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.footer-details p {
+    margin: 0;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+.site-footer {
+    padding: 20px 24px;
+}
+
+.footer-label {
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   3. HOMEPAGE STYLES
+   ================================================== */
+
+
+/* --------------------------------------------------
+   3.1 Hero Section - Background
+   -------------------------------------------------- */
+
+.first-background {
+    background-image: url("../images/background-cinema.png");
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* --------------------------------------------------
+   3.2 Hero Section - Container and Text
+   -------------------------------------------------- */
+
+.first-top {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-left: 24px;
+}
+
 .first {
-    min-height: 340px; /*set to have consistent height*/
-    
+    min-height: 400px; /*set to have consistent height*/
 }
 
 .first-top { /*for the text*/
@@ -94,7 +152,7 @@ nav {
 }
 
 .first-top h1 {
-    margin: 0 0 18px;
+    margin: 0 0 18px; /*top, right&left, bottom*/
     font-size: 70px;
     line-height: 1.05;
     font-weight: 800;
@@ -107,7 +165,11 @@ nav {
     max-width: 360px;
 }
 
-/* bottom */
+
+/* --------------------------------------------------
+   3.3 Bottom Introduction Strip
+   -------------------------------------------------- */
+
 .first-bottom {
     background-color: #020C45;
 }
@@ -120,6 +182,18 @@ nav {
     padding-left: 45px;
     padding-bottom: 45px;
 }
+
+.first-bottom-container p {
+    margin: 0;
+    width: 700px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------
+   3.4 Main Book Now Button
+   -------------------------------------------------- */
 
 .book-button {
     display: flex;
@@ -137,24 +211,30 @@ nav {
     font-weight: bold;
 }
 
-.first-bottom-container p {
-    margin: 0;
-    width: 700px;
-    font-size: 19px;
-    line-height: 1.4;
+
+/* ==================================================
+   4. TOP 5 MOVIES SECTION
+   ================================================== */
+
+
+/* --------------------------------------------------
+   4.1 Section Background and Heading
+   -------------------------------------------------- */
+
+.top-movies {
+    background-image: url("/images/seatsbackground.png");
+    background-size: cover;
+    background-position: center;
+    padding-bottom: 70px;
 }
 
-
-/*available movies part*/
-
-#top-movies-title{
+#top-movies-title {
     font-weight: 700;
     text-align: center;
     font-size: 70px;
-
 }
 
-.second-title, .TopPoster{
+.second-title, .TopPoster {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -162,13 +242,23 @@ nav {
     padding-top: 15px;
 }
 
-.top-movies {
-    background-image: url("/images/background-second.png");
-    background-size: cover;
-    background-position: center;
+
+/* --------------------------------------------------
+   4.2 Movie Grid Container
+   -------------------------------------------------- */
+
+.TopPoster {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
 }
 
-.poster-template{
+
+/* --------------------------------------------------
+   4.3 Individual Movie Card
+   -------------------------------------------------- */
+
+.poster-template {
     background-color: rgb(242, 242, 242);
     max-width: 220px;
     border-radius: 20px;
@@ -177,65 +267,205 @@ nav {
 
 .poster-image {
     display: block;
-    width: 70%; 
+    width: 80%;
     margin: auto;
-    padding: 20px 0 10px 0;
-    min-height: 270px;
-    
+    padding: 20px 0 10px 0; /*top, right, bottom, left*/
+    max-height: 270px;
 }
 
-.poster-details{
+
+/* --------------------------------------------------
+   4.4 Movie Details - Name and Rating
+   -------------------------------------------------- */
+
+.poster-details {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
     gap: 10px;
     padding-left: 20px;
     padding-right: 20px;
 }
 
-.name{
-    color:#00030c;
+.name {
+    color: #00030c;
     font-size: 17px;
     font-weight: bold;
-
+    margin: 5px;
 }
 
-.rating{
+.rating {
     background-color: #4462e8;
     color: white;
     border-radius: 10px;
     padding: 10px;
 }
 
-.TopPoster{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+
+/* --------------------------------------------------
+   4.5 Movie Booking Buttons
+   -------------------------------------------------- */
+
+.book-button-small {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 90px;
+    height: 15px;
+    padding: 15px;
+    margin-left: 25px;
+
+    background-color: #00167A;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-#top-poster-1{
+#endgame-book-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 90px;
+    height: 15px;
+    padding: 15px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+
+    background-color: #00167A;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* --------------------------------------------------
+   4.6 Individual Movie Grid Positions
+   -------------------------------------------------- */
+
+#top-poster-1 {
     grid-column: 1;
     grid-row: 1;
 }
 
-#top-poster-2{
+#top-poster-2 {
     grid-column: 2;
     grid-row: 2;
 }
 
-#top-poster-3{
+#top-poster-3 {
     grid-column: 3;
     grid-row: 1;
 }
 
-#top-poster-4{
+#top-poster-4 {
     grid-column: 4;
     grid-row: 2;
 }
 
-#top-poster-5{
+#top-poster-5 {
     grid-column: 5;
     grid-row: 1;
 }
 
 
+/* ==================================================
+   5. CUSTOMER REVIEWS SECTION
+   ================================================== */
+
+
+/* --------------------------------------------------
+   5.1 Reviews Heading
+   -------------------------------------------------- */
+
+#customer-message {
+    text-align: center;
+    font-size: 35px;
+    padding-bottom: 9px;
+}
+
+
+/* --------------------------------------------------
+   5.2 Reviews Background and Grid
+   -------------------------------------------------- */
+
+.reviews {
+    background-color: #4359bc;
+    background-image: url(/images/background-cin.png);
+    background-position: center;
+    background-size: cover;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+
+/* --------------------------------------------------
+   5.3 Individual Review Card
+   -------------------------------------------------- */
+
+.review-card {
+    background-color: rgba(255, 255, 255, 0.947);
+    border-radius: 15px;
+    padding: 15px;
+    color: #00167A;
+}
+
+
+/* --------------------------------------------------
+   5.4 Reviews Information
+   -------------------------------------------------- */
+
+.review-person {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.stars {
+    color: goldenrod;
+}
+
+.date {
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* --------------------------------------------------
+   5.5 Share Your Experience Button
+   -------------------------------------------------- */
+
+.button-experience {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 400px;
+    height: 70px;
+    padding: 15px;
+    margin-top: 20px;
+    margin-left: 80px;
+
+    background-color: #00167A;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
