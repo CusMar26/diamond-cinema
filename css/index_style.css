@@ -95,7 +95,7 @@ nav {
 
 .first-top h1 {
     margin: 0 0 18px;
-    font-size: clamp(48px, 6vw, 70px); /*minimum, preffered, max*//*makes text responsive during browser scale changes*/
+    font-size: 70px;
     line-height: 1.05;
     font-weight: 800;
 }
@@ -118,6 +118,7 @@ nav {
     gap: 100px;
     padding-top: 45px;
     padding-left: 45px;
+    padding-bottom: 45px;
 }
 
 .book-button {
@@ -145,3 +146,96 @@ nav {
 
 
 /*available movies part*/
+
+#top-movies-title{
+    font-weight: 700;
+    text-align: center;
+    font-size: 70px;
+
+}
+
+.second-title, .TopPoster{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-top: 15px;
+}
+
+.top-movies {
+    background-image: url("/images/background-second.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.poster-template{
+    background-color: rgb(242, 242, 242);
+    max-width: 220px;
+    border-radius: 20px;
+    height: 370px;
+}
+
+.poster-image {
+    display: block;
+    width: 70%; 
+    margin: auto;
+    padding: 20px 0 10px 0;
+    min-height: 270px;
+    
+}
+
+.poster-details{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.name{
+    color:#00030c;
+    font-size: 17px;
+    font-weight: bold;
+
+}
+
+.rating{
+    background-color: #4462e8;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.TopPoster{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+#top-poster-1{
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#top-poster-2{
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#top-poster-3{
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#top-poster-4{
+    grid-column: 4;
+    grid-row: 2;
+}
+
+#top-poster-5{
+    grid-column: 5;
+    grid-row: 1;
+}
+
+
