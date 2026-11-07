@@ -5,14 +5,32 @@
 
 * {
     box-sizing: border-box;
+} /*ensures that padding does not affect
+the width set for every element in the HTML. Thus, 
+making things uniform.*/
+
+html{
+    background-color: rgb(154, 157, 160);
+}
+body {
+    margin: auto;
+    font-family: Arial, sans-serif;
+    color: white;
+    max-width: 1300px;
+    max-height: auto;
+    background-color: #020C45;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #020C45;
-    color: white;
-}
+/*sets a default text color and
+background color*/
+
+/*default was done so because majority
+of the information within the page
+is written in white text. */
+
+/*any texts must then be overwritten*/
+
+
 
 
 /* ==================================================
@@ -85,7 +103,8 @@ nav {
 
 .nav-links a:hover {
     text-decoration: underline;
-    text-underline-offset: 8px;
+    text-underline-offset: 8px; 
+    /*how close underline is when hovered over.*/
 }
 
 
@@ -132,7 +151,7 @@ nav {
 
 
 /* --------------------------------------------------
-   3.2 Hero Section - Container and Text
+   3.2 First Section - Container and Text
    -------------------------------------------------- */
 
 .first-top {
@@ -169,10 +188,6 @@ nav {
 /* --------------------------------------------------
    3.3 Bottom Introduction Strip
    -------------------------------------------------- */
-
-.first-bottom {
-    background-color: #020C45;
-}
 
 .first-bottom-container {
     display: flex;
@@ -229,7 +244,6 @@ nav {
 }
 
 #top-movies-title {
-    font-weight: 700;
     text-align: center;
     font-size: 70px;
 }
@@ -240,11 +254,15 @@ nav {
     margin: 0 auto;
     padding-left: 24px;
     padding-top: 15px;
-}
+
+
+} /*aligns the section title and 
+movies together for a cleaner look
+with the main page*/
 
 
 /* --------------------------------------------------
-   4.2 Movie Grid Container
+   4.2 Movie Grid Container (entire area showing the movies)
    -------------------------------------------------- */
 
 .TopPoster {
@@ -252,6 +270,7 @@ nav {
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(2, 1fr);
 }
+/*grids the whole part with movies*/
 
 
 /* --------------------------------------------------
@@ -286,7 +305,8 @@ nav {
     gap: 10px;
     padding-left: 20px;
     padding-right: 20px;
-}
+} /*html lines under the poster-template
+allows organization of movie name and rating*/
 
 .name {
     color: #00030c;
@@ -325,24 +345,9 @@ nav {
     white-space: nowrap;
 }
 
-#endgame-book-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-    width: 90px;
-    height: 15px;
-    padding: 15px;
-    margin-left: 20px;
-    margin-bottom: 20px;
 
-    background-color: #00167A;
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-}
+
 
 
 /* --------------------------------------------------
@@ -391,6 +396,7 @@ nav {
 }
 
 
+
 /* --------------------------------------------------
    5.2 Reviews Background and Grid
    -------------------------------------------------- */
@@ -407,6 +413,7 @@ nav {
     grid-template-columns: repeat(2,1fr);
     grid-template-rows: repeat(3, 1fr);
 }
+
 
 
 /* --------------------------------------------------
