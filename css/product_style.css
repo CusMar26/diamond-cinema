@@ -96,7 +96,7 @@ body {
 
 }
 
-    .seat-price-type-header {
+.seat-price-type-header {
 
         display: flex;
         width: 600px;
@@ -140,6 +140,118 @@ body {
 /* --------------------------------------------------
    2.1 Shared Container Dimensions
    -------------------------------------------------- */
+
+
+  
+
+/*MOVIES LIST PART*/   
+.second-product {
+    min-height: 250px; /*set to have consistent height*/
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(8,1fr);
+    place-items: left;
+
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    margin-top: 60px;
+    padding-left: 14px;
+    padding-right: 14px;
+    
+}
+
+.movie-and-description-container{
+    display: flex;
+    background-color: white;
+    border-radius: 15px;
+    margin: 10px; /* spaces for each movies*/
+    box-shadow: 15px 0 1px -2px rgba(0, 0, 0, 1);
+}
+
+.poster-template-information{
+    color: #020C45;
+    max-width: 300px;
+    padding-left: 45px;
+    padding-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px
+
+}   
+
+.strong-rating, 
+.strong-overview, .stars{
+    font-size: 30px;
+}
+
+.stars{
+    color: goldenrod;
+}
+
+
+
+.poster-template {
+    background-color: rgb(242, 242, 242);
+    max-width: 220px;
+    border-radius: 20px;
+    height: 370px;
+    box-shadow: 25px 0 6px -6px rgba(0, 0, 0, 0.6);
+                /*h-axis, v-axis, spread, contain*/
+}               
+
+.poster-image {
+    display: block;
+    width: 80%;
+    margin: auto;
+    padding: 20px 0 10px 0; /*top, right, bottom, left*/
+    max-height: 270px;
+}
+
+.poster-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    gap: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+} /*html lines under the poster-template
+allows organization of movie name and rating*/
+
+.name {
+    color: #00030c;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.book-button-small {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 90px;
+    height: 20px;
+    padding: 15px;
+    margin-top: 10px;
+    margin-left: 25px;
+
+    background-color: #00167A;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.rating {
+    background-color: #4462e8;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+}
 
 
 
