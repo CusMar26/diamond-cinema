@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+} /*ensures that padding does not affect
+the width set for every element in the HTML. Thus, 
+making things uniform.*/
+
+html{
+    background-color: rgb(154, 157, 160);
+}
+body {
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: white;
+    max-width: 1300px;
+    max-height: auto;
+    background-color: #020C45;
+}
+
+.site-header {
+    padding-top: 24px;
+}
+
+/*NAVIGATION*/
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.nav-links a {
+    color: rgb(0, 5, 105);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap; /*so text wont move to a next line*/
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px; 
+    /*how close underline is when hovered over.*/
+}
+
+
+.main-navigation {
+    grid-column: 2;
+    background-color: white;
+    border-radius: 30px;
+    padding: 16px 28px;
+}
+
+#home_logo {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.header-container, 
+.first-bottom-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+}
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+}
+
+/*.product-site-part-1 {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-left: 24px;
+}*/
+
+.first-product {
+    min-height: 250px; /*set to have consistent height*/
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    margin-top: 60px;
+    padding-left: 14px;
+    padding-right: 14px;
+
+}
+
+    .seat-price-type-header {
+
+        display: flex;
+        width: 600px;
+        height: 150px;
+        gap: 200px;
+        justify-content: center;
+        align-items: center;
+
+        white-space: nowrap;
+        background-color: #00167A;
+        border-radius: 20px;
+    }
+
+.seat-price-type-header
+
+.h2-seats{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.first-top-product { /*for the text*/
+    padding-top: 60px;
+    padding-bottom: 55px;
+}
+
+.first-top-product h1 {
+    margin: 0 0 18px; /*top, right&left, bottom*/
+    font-size: 55px;
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.first-top-product p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.35;
+    max-width: 360px;
+}
+
+
+/* --------------------------------------------------
+   2.1 Shared Container Dimensions
+   -------------------------------------------------- */
+
+
+
+

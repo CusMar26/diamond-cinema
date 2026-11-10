@@ -13,7 +13,7 @@ html{
     background-color: rgb(154, 157, 160);
 }
 body {
-    margin: auto;
+    margin: 0 auto;
     font-family: Arial, sans-serif;
     color: white;
     max-width: 1300px;
@@ -42,7 +42,8 @@ is written in white text. */
    2.1 Shared Container Dimensions
    -------------------------------------------------- */
 
-.header-container, .first-bottom-container {
+.header-container, 
+.first-bottom-container {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -56,6 +57,8 @@ is written in white text. */
 
 .site-header {
     padding-top: 24px;
+    padding-left: 14px;
+    padding-right: 14px;
 }
 
 .header-container {
@@ -75,7 +78,7 @@ is written in white text. */
    2.3 Navigation Bar
    -------------------------------------------------- */
 
-nav {
+.main-navigation {
     grid-column: 2;
     background-color: white;
     border-radius: 30px;
@@ -252,7 +255,8 @@ nav {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding-left: 24px;
+    padding-left: 14px;
+    padding-right: 14px;
     padding-top: 15px;
 
 
@@ -342,7 +346,6 @@ allows organization of movie name and rating*/
     text-decoration: none;
     font-size: 12px;
     font-weight: bold;
-    white-space: nowrap;
 }
 
 
@@ -412,6 +415,8 @@ allows organization of movie name and rating*/
     display: grid;
     grid-template-columns: repeat(2,1fr);
     grid-template-rows: repeat(3, 1fr);
+    padding-left: 14px;
+    padding-right: 14px;
 }
 
 
