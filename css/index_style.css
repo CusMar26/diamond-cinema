@@ -56,10 +56,11 @@ is written in white text. */
    -------------------------------------------------- */
 
 .site-header {
-    padding-top: 24px;
-    padding-left: 14px;
-    padding-right: 14px;
+    padding: 14px 14px;
+    background-color:rgba(0, 2, 40, 0.71);
 }
+
+
 
 .header-container {
     display: grid;
@@ -118,18 +119,16 @@ is written in white text. */
 .footer-organizer {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
 }
 
 .footer-details p {
-    margin: 0;
-    font-size: 14px;
     color: white;
     text-align: center;
 }
 
 .site-footer {
-    padding: 20px 24px;
+    padding: 24px 24px;
+    background-color:rgb(0, 2, 40);
 }
 
 .footer-label {
@@ -284,8 +283,12 @@ with the main page*/
 .poster-template {
     background-color: rgb(242, 242, 242);
     max-width: 220px;
+    min-width: 220px;
     border-radius: 20px;
     height: 370px;
+
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr;
 }
 
 .poster-image {
@@ -409,6 +412,8 @@ allows organization of movie name and rating*/
     background-image: url(/images/background-cin.png);
     background-position: center;
     background-size: cover;
+    padding-top: 50px;
+    padding-bottom: 50px;
 }
 
 .reviews-container {

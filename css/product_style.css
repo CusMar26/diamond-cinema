@@ -17,7 +17,8 @@ body {
 }
 
 .site-header {
-    padding-top: 24px;
+    padding: 14px 14px;
+    background-color:rgba(0, 2, 40, 0.71);
 }
 
 /*NAVIGATION*/
@@ -146,11 +147,11 @@ body {
 
 /*MOVIES LIST PART*/   
 .second-product {
-    min-height: 250px; /*set to have consistent height*/
+    min-height: 70px; /*set to have consistent height*/
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(8,1fr);
-    place-items: left;
+    gap: 70px; /* spaces for each movies-container*/
 
     width: 100%;
     max-width: 1150px;
@@ -158,6 +159,7 @@ body {
     margin-top: 60px;
     padding-left: 14px;
     padding-right: 14px;
+    padding-bottom: 70px;
     
 }
 
@@ -165,15 +167,17 @@ body {
     display: flex;
     background-color: white;
     border-radius: 15px;
-    margin: 10px; /* spaces for each movies*/
+    
+
     box-shadow: 15px 0 1px -2px rgba(0, 0, 0, 1);
 }
 
 .poster-template-information{
     color: #020C45;
     max-width: 300px;
-    padding-left: 45px;
+    padding-left: 34px;
     padding-top: 50px;
+    padding-right: 5px;
 
     display: flex;
     flex-direction: column;
@@ -182,9 +186,10 @@ body {
 
 }   
 
-.strong-rating, 
+.strong-rating,  /*Font size for the description .... Does not include <p>*/
 .strong-overview, .stars{
     font-size: 30px;
+    
 }
 
 .stars{
@@ -195,12 +200,17 @@ body {
 
 .poster-template {
     background-color: rgb(242, 242, 242);
+    min-width: 220px;
     max-width: 220px;
     border-radius: 20px;
     height: 370px;
     box-shadow: 25px 0 6px -6px rgba(0, 0, 0, 0.6);
                 /*h-axis, v-axis, spread, contain*/
-}               
+
+    display: grid; /* Added to set a fixed position for each elements within the container*/
+    grid-template-rows: 2fr 1fr 1fr;
+}
+             
 
 .poster-image {
     display: block;
@@ -229,14 +239,14 @@ allows organization of movie name and rating*/
 }
 
 .book-button-small {
-    display: flex;
+    display: flex; /*to center the "book now" text*/
     justify-content: center;
     align-items: center;
 
     width: 90px;
     height: 20px;
     padding: 15px;
-    margin-top: 10px;
+    margin-top: 5px;
     margin-left: 25px;
 
     background-color: #00167A;
@@ -251,8 +261,34 @@ allows organization of movie name and rating*/
     color: white;
     border-radius: 10px;
     padding: 10px;
+    white-space: nowrap;
+    font-size: 13px;
 }
 
+
+/*    FOOTER     */
+
+
+.footer-organizer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.footer-details p {
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+.site-footer {
+
+    padding: 20px 24px;
+    background-color:rgb(0, 2, 40);
+}
+
+.footer-label {
+    font-weight: bold;
+}
 
 
 
