@@ -1,0 +1,49 @@
+# Diamond Cinema
+
+Diamond Cinema is a cinema-themed website developed as part of my university coursework. This project serves as a hands-on learning experience where I apply 
+fundamental web development concepts using **HTML, CSS, and JavaScript**.
+
+The website is built manually, with an emphasis on understanding how each component works rather than relying on pre-built templates or website builders.
+
+This project focuses mainly on the frontend particularly UI/UX and validations through JavaScript.
+
+## Project Objectives
+
+The main objectives of this project are to:
+
+- Apply HTML to create structured web pages.
+- Use CSS to design layouts, style components, and create responsive interfaces.
+- Implement JavaScript to introduce interactive functionality.
+- Practice using Flexbox, CSS Grid, and other web development techniques.
+- Strengthen my understanding of frontend development through practical implementation.
+
+## Technologies Used
+
+- **HTML** — Page structure and semantic elements.
+- **CSS** — Styling, layouts, and responsive design.
+- **JavaScript** — Interactive features and client-side functionality.
+
+## Development Approach
+
+This project is primarily a learning exercise. The website is developed hands-on, with its structure, styling, and functionality written and implemented by me.
+
+The goal is not simply to produce a working website, but to understand the underlying concepts and gain practical experience in frontend web development.
+
+This project was created in phases. Phase 1 being the landing page, phase 2 the products page and so on. Before opening Visual Studio and starting the creation of each phase,
+I first created a draft of the website in Canva. From there, I visualized the layout and planned how I would section the webpage via divs, articles, sections, and such. 
+Creating a concrete plan before creating anything.
+
+Throughout the development process, I encountered several challenges, including aligning elements properly, resolving conflicting CSS styles, and 
+understanding how to use certain CSS properties, such as box-shadow. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini 
+as learning resources. These tools helped me understand unfamiliar concepts, explore different approaches, and learn how to apply CSS properties 
+effectively while maintaining a hands-on approach to developing the website.
+
+
+## Project Status
+
+**In Development** — This project is being developed progressively as part of my coursework. Features, layouts, and functionality may change as I continue learning and 
+improving the website.
+
+## Disclaimer
+
+Diamond Cinema is an educational project created for university coursework. It is not affiliated with any existing cinema company or commercial cinema service.
