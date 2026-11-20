@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="/css/subscribe.css">
 </head>
 
+<!--
+Marcus Santino Lavin
+60318572
+Project Web Technologies-l10
+11/20/26
+-->
+
 <body>
 
     <header class="site-header"> <!--Flex-->
@@ -37,64 +44,72 @@
 
             <div>
                 <label for="fname">First Name:</label>
-                <input type="text" id="fname" name="First Name">
+                <input type="text" id="fname" name="First Name" onblur="fnameValidate()">
+                <span id="error_fname"></span>
             </div>
 
             <div>
                 <label for="lname">Last Name:</label>
-                <input type="text" id="lname" name="Last Name">
-            </div>
-
-            <div>
-                <label for="lname">Last Name:</label>
-                <input type="text" id="lname" name="Last Name">
+                <input type="text" id="lname" name="Last Name" onblur="lnameValidate()">
+                <span id="error_lname"></span>
             </div>
 
             <div>
                 <label for="DoB">Date of Birth:</label>
-                <input type="text" id="DoB" name="DoB" placeholder="DD-MM-YYYY">
+                <input type="date" id="DoB" name="DoB" onblur="DoBValidate()">
+                <span id="error_DoB"></span>
             </div>
 
             <div>
                 <label for="Age">Age:</label>
-                <input type="text" id="Age" name="Age">
+                <input type="number" id="Age" name="Age" onblur="ageValidate()">
+                <span id="error_age"></span>
             </div>
 
 
             <div>
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="Username">
+                <input type="text" id="username" name="Username" onblur="usernameValidate()">
+                <span id="error_username"></span>
             </div>
 
             <div>
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="Password">
+                <input type="password" id="password" name="Password" onblur="passwordValidate()">
+                <span id="error_password"></span>
             </div>
 
             <div>
                 <label for="confirm-password">Confirm Password:</label>
-                <input type="password" id="confirm-password">
+                <input type="password" id="confirm-password" onblur="confirm_passwordValidate()">
+                <span id="error_confirm-password"></span>
             </div>
 
             <div>
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="Email">
+                <input type="email" id="email" name="Email" onblur="emailValidate()" placeholder="xxxx@gmail.com">
+                <span id="error_email"></span>
             </div>
 
             <div>
                 <label for="confirm-email">Confirm Email Address:</label>
-                <input type="text" id="confirm-email">
+                <input type="text" id="confirm-email" onblur="confirm_emailValidate()">
+                <span id="error_confirm-email"></span>
             </div>
 
             <div>
                 <label for="phone">Phone Number:</label>
-                <input type="text" id="phone" name="Phone Number" value="+974 ">
+                <input type="tel" id="phone" name="Phone Number" value="+974" onblur="phoneValidate()">
+                <span id="error_phone"></span>
             </div>
 
             <div>
-                <input type="checkbox" id="check" name="Notification Approval">
+                <input type="checkbox" id="check" name="Notification Approval" onblur="checkboxValidate()">
                 <label for="check">Would you like to receive notifications about Diamond Cinema for deals and
                     promotions?</label>
+
+                <input type="hidden" id="notificationValue" name="Notification Approval" value="No">
+                <!-- Because checkbox itself does not return a value when submitted, this was added and is not visible to useers so checkbox will can return a yes or no value-->
             </div>
 
 
@@ -107,20 +122,23 @@
 
             <div>
                 <label for="b-email">Backup Email Address (Optional):</label>
-                <input type="text" id="b-email" name="Backup Email">
+                <input type="text" id="b-email" name="Backup Email" onblur="b_emailValidate()"
+                    placeholder="xxxx@gmail.com">
+                <span id="error_b-email"></span>
             </div>
 
             <div>
                 <label for="b-phone">Backup Phone Number (Optional):</label>
-                <input type="text" id="b-phone" name="Backup Phone Number" value="+974 ">
+                <input type="text" id="b-phone" name="Backup Phone Number" value="+974" onblur="b_phoneValidate()">
+                <span id="error_b-phone"></span>
             </div>
 
 
         </fieldset>
 
 
-        <input type="submit" id="submit-button" value="SUBSCRIBE">
-
+        <input type="submit" id="submit-button" value="SUBSCRIBE" onclick="return mainValidation()">
+        <span id="error_main"></span>
 
 
     </form>
@@ -156,5 +174,381 @@
     </div>
 
 </footer>
+
+<script>
+
+    /*SUBSCRIBE Button validation for all*/
+
+    // return false and return true added to every validation checks so that mainValidation will validate whether the form can be submitted through those returns where all returns must return true
+    function mainValidation() {
+
+    let fname = fnameValidate()
+    let lname = lnameValidate()
+    let dob = DoBValidate()
+    let age = ageValidate()
+    let username = usernameValidate()
+    let password = passwordValidate()
+    let confirmPassword = confirm_passwordValidate()
+    let email = emailValidate()
+    let confirmEmail = confirm_emailValidate()
+    let phone = phoneValidate()
+    let backupEmail = b_emailValidate()
+    let backupPhone = b_phoneValidate()
+
+    let mainError = document.getElementById("error_main")
+
+    if (fname && lname && dob && age && username &&
+        password && confirmPassword && email &&
+        confirmEmail && phone && backupEmail && backupPhone){
+
+        mainError.innerHTML = ""
+        return true
+    }
+
+    else{
+        mainError.innerHTML = "<p>Ensure all details have been filled out correctly before submitting</p>"
+        mainError.style.color = "red"
+        return false
+    }
+    }
+
+
+
+    /*Account Details Validations*/
+
+
+    function fnameValidate() {
+        let name = document.getElementById("fname")
+        let error = document.getElementById("error_fname")
+
+        if (name.value == "") { //checks if empty
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>First name is required.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+
+        }
+        //Makes sure name does not include numbers
+        else if (/[0-9]/.test(name.value)) { //checks if the name contains a number
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid name.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            name.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+
+    }
+
+
+    function lnameValidate() {
+        let name = document.getElementById("lname")
+        let error = document.getElementById("error_lname")
+
+        if (name.value == "") {
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>Last name is required.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else if (/[0-9]/.test(name.value)) {
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid name.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            name.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+
+    }
+
+
+    function DoBValidate() {
+        let dob = document.getElementById("DoB")
+        let error = document.getElementById("error_DoB")
+        let birthDate = new Date(dob.value) //turns dob input by user into a date value that we can use. NOTE: ANYTHING FROM THE USER IS A STRING
+        let today = new Date() // Takes current date and time
+
+        if (dob.value == "" || birthDate >= today) { // validates that user cannot pick a date in the future or today
+            dob.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid Date of Birth.</p>"
+            error.style.color = "red"
+            return false
+        }
+        else {
+            dob.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+    }
+
+    function ageValidate() {
+        let age = document.getElementById("Age")
+        let dob = document.getElementById("DoB")
+        let error = document.getElementById("error_age")
+
+        let today = new Date()
+        let birthDate = new Date(dob.value)
+
+        let calculatedAge = today.getFullYear() - birthDate.getFullYear()
+
+        if (today.getMonth() < birthDate.getMonth() ||
+            (today.getMonth() == birthDate.getMonth() &&
+                today.getDate() < birthDate.getDate())) // current month is birth month but birthday has still not yet reached
+        {
+            calculatedAge-- // subtract 1 from the initially calculated age
+        } // checks whether the person has already celebrated their birthday this year. Subtracts 1 when user has not yet celebrated their birthday
+
+        if (age.value == "" || Number(age.value) <= 0 || !Number.isInteger(Number(age.value))) { //".value" returns strings to javascript regardless of html type. Thus, "Number" was used to declare that user input as a number naturally.
+            age.style.border = "1px solid red"              //.isInteger verifies that entered age is valid via 18.5 is rejected with 18 is accepted
+            error.innerHTML = "<p>Age must be greater than 0.</p>"
+            error.style.color = "red"
+            return false
+        }
+        else if (dob.value == "" || birthDate >= today) { //checks if user has inputted DoB before age and that birthdate inputted is not in the future
+            age.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid Date of Birth first.</p>"
+            error.style.color = "red"
+            return false
+        }
+        else if (Number(age.value) != calculatedAge) { // Checks if calculated age does not equal user inputted age
+            age.style.border = "1px solid red"
+            error.innerHTML = "<p>Age does not match Date of Birth.</p>"
+            error.style.color = "red"
+            return false
+        }
+        else {
+            age.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+
+    }
+
+
+    function usernameValidate() {
+        let name = document.getElementById("username")
+        let error = document.getElementById("error_username")
+
+        if (name.value == "" || !isNaN(name.value)) {
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid username.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else if (name.value.length < 5) {
+            name.style.border = "1px solid red"
+            error.innerHTML = "<p>Username must have atleast 5 characters.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            name.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+
+    }
+
+    function passwordValidate() {
+        let password = document.getElementById("password")
+        let error = document.getElementById("error_password")
+
+        if (password.value == "") { //Intentionally alows password to be anything even just numbers
+            password.style.border = "1px solid red"
+            error.innerHTML = "<p>Please enter a valid password.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else if (password.value.length < 8) {
+            password.style.border = "1px solid red"
+            error.innerHTML = "<p>Password must have atleast 8 characters.</p>"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            password.style.border = ""
+            error.innerHTML = ""
+            return true
+        }
+    }
+
+    function confirm_passwordValidate() {
+        let password = document.getElementById("password")
+        let confirm = document.getElementById("confirm-password")
+        let error = document.getElementById("error_confirm-password")
+
+
+        if (confirm.value != password.value) {
+            error.innerHTML = "<p>Passwords do not match!</p>"
+            password.style.border = "1px solid red"
+            confirm.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else if (confirm.value == "") {
+            error.innerHTML = "<p>Cannot be empty. Enter a password first to before confirming.</p>"
+            confirm.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            error.innerHTML = ""
+            password.style.border = ""
+            confirm.style.border = ""
+            return true
+        }
+    }
+
+
+    function emailValidate() {
+        let email = document.getElementById("email")
+        let error = document.getElementById("error_email")
+
+        if (email.value == "" || !email.value.includes('@') || !email.value.includes('.com') || email.value.length < 11) { //validates that the input has @ and .com and 
+            error.innerHTML = "<p>Please enter a valid email.</p>"
+            email.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            error.innerHTML = ""
+            email.style.border = ""
+            return true
+        }
+    }
+
+    function confirm_emailValidate() {
+        let email = document.getElementById("email")
+        let confirm = document.getElementById("confirm-email")
+        let error = document.getElementById("error_confirm-email")
+
+
+        if (confirm.value != email.value) {
+            error.innerHTML = "<p>Emails do not match!</p>"
+            email.style.border = "1px solid red"
+            confirm.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else if (confirm.value == "") { // ensures that confirm cannot be empty. Additionally, it stops emails to match when main email is empty
+            error.innerHTML = "<p>Cannot be empty. Enter an email first before entering.</p>"
+            confirm.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+
+        else {
+            error.innerHTML = ""
+            email.style.border = ""
+            confirm.style.border = ""
+            return true
+        }
+    }
+
+    function phoneValidate() { //substring(4) makes program read from the 4th id onwards 
+        let phone = document.getElementById("phone")
+        let error = document.getElementById("error_phone")
+
+        if (isNaN(phone.value.substring(4)) || !phone.value.startsWith('+974') || phone.value.length != 12) { //Currently accepts only Qatar phone numbers
+            error.innerHTML = "<p>Please enter a valid phone number.</p>"
+            phone.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+        else {
+            error.innerHTML = ""
+            phone.style.border = ""
+            return true
+        }
+    }
+
+    function checkboxValidate() {
+        let checkbox = document.getElementById("check")
+        let notification = document.getElementById("notificationValue")
+
+        if (checkbox.checked) {
+            notification.value = "Yes"
+        }
+        else {
+            notification.value = "No"
+        }
+    }
+
+
+    /* FOR BACKUP OPTIONALS VALIDATION  
+     Validation here changes. If user doesnt enter an email or a phone number
+     no error will pop. However, if they do enter, it still checks if their entered value is valid.
+    */
+
+    function b_emailValidate() {
+        let email = document.getElementById("b-email")
+        let error = document.getElementById("error_b-email")
+
+        if (email.value == "") {
+            error.innerHTML = ""
+            email.style.border = ""
+            return true
+        }
+        else if (email.value.includes('@') || !email.value.includes('.com') || email.value.length < 11) { //validates that the input has @ and .com and 
+            error.innerHTML = "<p>Please enter a valid email.</p>"
+            email.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+    }
+
+
+    function b_phoneValidate() {
+        let phone = document.getElementById("b-phone")
+        let error = document.getElementById("error_b-phone")
+
+        if (phone.value.length == 4) {
+            error.innerHTML = ""
+            phone.style.border = ""
+            return true
+        }
+        else if (isNaN(phone.value.substring(4)) || !phone.value.startsWith('+974') || phone.value.length != 12) { //Currently accepts only Qatar phone numbers
+            error.innerHTML = "<p>Please enter a valid phone number.</p>"
+            phone.style.border = "1px solid red"
+            error.style.color = "red"
+            error.style.fontSize = "15px"
+            return false
+        }
+    }
+
+</script>
 
 </html>
