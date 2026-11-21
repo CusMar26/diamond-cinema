@@ -21,7 +21,7 @@ The main objectives of this project are to:
 
 - **HTML** — Page structure and semantic elements.
 - **CSS** — Styling, layouts, and responsive design.
-- **JavaScript** — Interactive features and client-side functionality.
+- **JavaScript** — Input validation and event handling.
 
 ## Development Approach
 
