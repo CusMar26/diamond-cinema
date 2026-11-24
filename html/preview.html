@@ -28,7 +28,7 @@
         </div>
     </header>
 
-        <a href="../html/product.html" id = "return-button">Return to Movies ↩</a>
+    <a href="../html/product.html" id="return-button">Return to Movies ↩</a>
 
     <section class="main-preview">
 
@@ -39,16 +39,23 @@
             <h2 id="movie-title"></h2>
 
             <h3>
-                <em id="movie-director"></em>
+                <em id="movie-director"></em> <!--emphasis-->
             </h3>
 
             <h4>
-                <em id="movie-actors"></em>
+                <em id="movie-actors"></em> <!--Empty on purpose-->
             </h4>
 
             <div class="trailer">
-                <iframe id="movie-trailer" title="Movie Trailer" allowfullscreen>
+                <iframe
+                    id="movie-trailer"
+                    title="Movie Trailer"
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen>
                 </iframe>
+                <!-- referrerpolicy:  Controls the referral information sent to YouTube
+                    Allow: Permits certain video player feature-->
             </div>
 
         </article>
