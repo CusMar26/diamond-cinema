@@ -50,6 +50,12 @@ is written in white text. */
     padding-left: 24px;
 }
 
+.first-bottom-container a:hover { /*to signify that that button is being selected*/
+    text-decoration: underline;
+    text-underline-offset: 5px; 
+    /*how close underline is when hovered over.*/
+}
+
 
 /* --------------------------------------------------
    2.2 Header
@@ -289,6 +295,12 @@ with the main page*/
 
     display: grid;
     grid-template-rows: 2fr 1fr 1fr;
+}
+
+.poster-template a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px; 
+    /*how close underline is when hovered over.*/
 }
 
 .poster-image {

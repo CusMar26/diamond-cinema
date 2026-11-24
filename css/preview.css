@@ -127,11 +127,18 @@ body {
 
 }
 
+#continue-booking-button a:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px; 
+    /*how close underline is when hovered over.*/
+}
+
 #link-booking-button{
     text-decoration: none;
     color: rgb(0, 5, 105);
     font-weight: bold;
 }
+
 
 #movie-trailer {
     display: block;
@@ -139,4 +146,23 @@ body {
     aspect-ratio: 16 / 9; /*Maintains a widescreen video shape.*/
     margin: 0 auto;
     border: none;
+}
+
+#return-button {
+    color: white;
+    height: 50px;
+    width: 150px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-weight: bold;
+    margin-left: 50px   ; 
+
+    text-decoration: none;
+}
+
+#return-button:hover{
+    text-decoration: underline;
+    text-underline-offset: 5px;
 }
