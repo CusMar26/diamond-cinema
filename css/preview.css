@@ -1,0 +1,142 @@
+
+html{
+    background-color: rgb(154, 157, 160);
+}
+body {
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: white;
+    max-width: 1300px;
+    max-height: auto;
+    background: linear-gradient(rgb(12, 36, 57),rgb(0, 5, 105),rgb(12, 36, 57) )
+}
+
+.site-header {
+    padding: 14px 14px;
+    background-color:rgba(0, 2, 40, 0.71);
+}
+
+/*NAVIGATION*/
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.nav-links a {
+    color: rgb(0, 5, 105);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap; /*so text wont move to a next line*/
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px; 
+    /*how close underline is when hovered over.*/
+}
+
+
+.main-navigation {
+    grid-column: 2;
+    background-color: white;
+    border-radius: 30px;
+    padding: 16px 28px;
+}
+
+#home_logo {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.header-container{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+}
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+}
+
+
+/*FOOTER*/
+
+.footer-organizer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.footer-details p {
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+.site-footer {
+
+    padding: 20px 24px;
+    background-color:rgb(0, 2, 40);
+}
+
+.footer-label {
+    font-weight: bold;
+}
+
+
+/*  preview styles  */
+
+
+.main-preview{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    padding-top: 50px;
+    padding-bottom: 70px;
+
+}
+
+.trailer-container{
+    background-color: white;
+    width: 800px;
+    height: 350px;
+    margin-bottom: 50px;
+
+}
+
+
+#continue-booking-button{
+    background-color: white;
+    height: 50px;
+    width: 200px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#link-booking-button{
+    text-decoration: none;
+    color: rgb(0, 5, 105);
+    font-weight: bold;
+}
+
+#movie-trailer {
+    display: block;
+    width: 80%;
+    aspect-ratio: 16 / 9; /*Maintains a widescreen video shape.*/
+    margin: 0 auto;
+    border: none;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Preview</title>
+    <link rel="stylesheet" href="../css/preview.css">
+    <script src="../js/preview.js" defer></script> <!--defer ensures html is loaded because JavaScript runs-->
+</head>
+
+<body>
+
+    <header class="site-header"> <!--Flex-->
+        <div class="header-container">
+            <a href="index.html">
+                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+            </a>
+
+            <nav class="main-navigation">
+                <ul class="nav-links">
+                    <li><a href="/html/index.html">Home</a></li>
+                    <li><a href="/html/product.html">Movies (Product)</a></li>
+                    <li><a href="/html/subscribe.html">Subscribe</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="main-preview">
+
+        <h1>Take a look at your movie before booking!</h1>
+
+        <article class="trailer-container">
+
+            <h2 id="movie-title"></h2>
+
+            <h3>
+                <em id="movie-director"></em>
+            </h3>
+
+            <h4>
+                <em id="movie-actors"></em>
+            </h4>
+
+            <div class="trailer">
+                <iframe id="movie-trailer" title="Movie Trailer" allowfullscreen>
+                </iframe>
+            </div>
+
+        </article>
+
+        <div id="continue-booking-button">
+            <a href="#" id="link-booking-button">
+                Continue Booking
+            </a>
+        </div>
+
+    </section>
+
+
+
+
+    <footer class="site-footer">
+
+        <div class="footer-organizer">
+
+            <div class="footer-details">
+                <p class="footer-label">Copyright</p>
+                <p>© 2026 Diamond Cinema. All rights reserved.</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Email</p>
+                <p>info@diamondcinema.com</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Phone Number</p>
+                <p>+974 4400 1234</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Established</p>
+                <p>Since 2007</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+
+</body>
+
+</html>
