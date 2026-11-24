@@ -157,6 +157,10 @@ if (selectedMovie) {
     // Displays the main actors of the selected movie.
     document.getElementById("movie-actors").textContent =
         "Main Actors: " + selectedMovie.actors;
+    
+    // Directs the user to booking.html for the selected movie.
+    document.getElementById("link-booking-button").href =
+        "booking.html?movie=" + encodeURIComponent(movieId);
 
     // Checks whether a trailer URL is available for the movie.
     if (selectedMovie.trailer) {

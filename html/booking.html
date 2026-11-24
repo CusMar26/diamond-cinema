@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Booking</title>
+    <link rel="stylesheet" href="../css/booking.css">
+    <script src="../js/booking.js" defer></script>
+</head>
+
+<body>
+    
+    <header class="site-header"> <!--Flex-->
+        <div class="header-container">
+            <a href="index.html">
+                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+            </a>
+
+            <nav class="main-navigation">
+                <ul class="nav-links">
+                    <li><a href="/html/index.html">Home</a></li>
+                    <li><a href="/html/product.html">Movies (Product)</a></li>
+                    <li><a href="/html/subscribe.html">Subscribe</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+     <a href="../html/product.html" id="return-button">Return to Movies ↩</a>
+
+    <main>
+
+        <section class="movie-booking-details">
+            <article class="movie-image">
+
+                <h2 id="booking-movie-title"></h2>
+
+                <img id="booking-movie-poster" src="" alt="Selected movie poster"> <!--leaving blank as we replace this using JavaScript-->
+
+            </article>
+
+            <form action="#" id="screening-form">
+
+                <fieldset>
+                    <legend>Screening Details</legend>
+
+                    <div>
+                        <label for="branch">Location</label>
+                        
+                        <select name="Branch" id="branch" required>
+                            <option value="" selected disabled>Select a location</option>
+                            <option value="Tawar Mall">Tawar Mall</option>
+                            <option value="DFC">Doha Festival City</option>
+                            <option value="MOQ">Mall of Qatar</option>
+                            <option value="The Mall">The Mall</option>
+                        </select>
+                    </div>
+
+                    <div class="screening-row">
+
+                        <div class="date-field">
+                            <label for="movie-date">Select Date</label>
+                            <input type="date" id="movie-date" name="Date" required>
+                        </div>
+
+
+                        <div class="showtime-field">
+                            <label for="time">Showtime</label>
+                            <select name="Movie Time" id="time" required>
+                                <option value="" selected disabled>
+                                    Select Showtime
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+            </form>
+
+        </section>
+
+        <section class="seat-selection">
+
+            <h2>Select Your Seats</h2>
+
+            <div class="cinema-screen">
+                SCREEN
+            </div>
+
+            <div id="seat-container">
+                <!-- Seats will be generated here using JavaScript -->
+            </div>
+
+        </section>
+
+        <section class="movie-booking-summary">
+
+            <h2>Booking Summary</h2>
+
+            <div class="summary-details">
+
+                <p>
+                    Movie:
+                    <span id="summary-movie">Not selected</span>
+                </p>
+
+                <p>
+                    Location:
+                    <span id="summary-location">Not selected</span>
+                </p>
+
+                <p>
+                    Date:
+                    <span id="summary-date">Not selected</span>
+                </p>
+
+                <p>
+                    Showtime:
+                    <span id="summary-time">Not selected</span>
+                </p>
+
+            </div>
+
+            <hr> <!--Break design-->
+
+            <div class="summary-seats">
+
+                <h3>Selected Seats</h3>
+
+                <p id="selected-seats">No seats selected</p>
+
+                <p>
+                    Premium Seats (65 QAR):
+                    <span id="premium-count">0</span>
+                </p>
+
+                <p>
+                    Regular Seats (45 QAR):
+                    <span id="regular-count">0</span>
+                </p>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+
+                <h3>
+                    Total:
+                    <span id="total-price">0</span> QAR <!--Separated because we will be changing this-->
+                </h3>
+
+            </div>
+
+            <button type="button" id="proceed-payment">Proceed to Payment/Checkout</button>
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="footer-organizer">
+
+            <div class="footer-details">
+                <p class="footer-label">Copyright</p>
+                <p>© 2026 Diamond Cinema. All rights reserved.</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Email</p>
+                <p>info@diamondcinema.com</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Phone Number</p>
+                <p>+974 4400 1234</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Established</p>
+                <p>Since 2007</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
