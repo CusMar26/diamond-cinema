@@ -420,10 +420,7 @@ allows organization of movie name and rating*/
    -------------------------------------------------- */
 
 .reviews {
-    background-color: #4359bc;
-    background-image: url(/images/background-cin.png);
-    background-position: center;
-    background-size: cover;
+    background: linear-gradient(rgb(12, 36, 57), rgb(0, 5, 105), rgb(12, 36, 57));
     padding-top: 50px;
     padding-bottom: 50px;
 }
@@ -497,4 +494,152 @@ allows organization of movie name and rating*/
     font-size: 20px;
     font-weight: bold;
     white-space: nowrap;
+}
+
+
+/* Compact navigation and footer */
+@media (max-width: 700px) {
+    .header-container {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 12px;
+        padding-inline: 0;
+        box-sizing: border-box;
+    }
+
+    #home_logo {
+        width: min(160px, 100%);
+    }
+
+    .main-navigation {
+        grid-column: 1;
+        width: 100%;
+        padding: 4px 8px;
+        box-sizing: border-box;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 0 4px;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-inline: 8px;
+        text-align: center;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-organizer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 16px;
+    }
+
+    .footer-details {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 375px) {
+    .footer-organizer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reflow the featured cards when the desktop stagger no longer fits. */
+@media (max-width: 1129px) {
+    .TopPoster {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        grid-template-rows: none;
+        justify-items: center;
+        gap: 20px 12px;
+    }
+
+    #top-poster-1,
+    #top-poster-2,
+    #top-poster-3,
+    #top-poster-4,
+    #top-poster-5 {
+        grid-area: auto;
+    }
+
+    .TopPoster > .poster-template {
+        width: min(100%, 220px);
+        min-width: 0;
+        height: auto;
+        grid-template-rows: auto auto auto;
+        padding-bottom: 16px;
+    }
+
+    .poster-details {
+        flex-wrap: wrap;
+    }
+
+    .poster-image {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .book-button-small {
+        height: auto;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 760px) {
+    .first-bottom-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px 16px;
+    }
+
+    .first-bottom-container p {
+        width: 100%;
+        max-width: 700px;
+    }
+
+    .book-button {
+        max-width: 100%;
+        height: auto;
+        min-height: 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .first {
+        min-height: 0;
+    }
+
+    .first-top {
+        padding: 48px 16px;
+    }
+
+    .first-top h1,
+    #top-movies-title {
+        font-size: clamp(2.25rem, 9vw, 4.375rem);
+    }
+
+    .reviews-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+
+    .review-bottom {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+
+    .button-experience {
+        width: min(400px, calc(100% - 32px));
+        height: auto;
+        min-height: 70px;
+        margin-inline: auto;
+        text-align: center;
+        white-space: normal;
+    }
 }

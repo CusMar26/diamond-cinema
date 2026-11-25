@@ -176,3 +176,122 @@ h1{
 input{
     height: 20px;
 }
+
+
+/* Compact navigation and footer */
+@media (max-width: 700px) {
+    .header-container {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 12px;
+        padding-inline: 0;
+        box-sizing: border-box;
+    }
+
+    #home_logo {
+        width: min(160px, 100%);
+    }
+
+    .main-navigation {
+        grid-column: 1;
+        width: 100%;
+        padding: 4px 8px;
+        box-sizing: border-box;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 0 4px;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-inline: 8px;
+        text-align: center;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-organizer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 16px;
+    }
+
+    .footer-details {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 375px) {
+    .footer-organizer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Keep the fieldsets inside the form gutters on smaller screens. */
+@media (max-width: 768px) {
+    form {
+        padding-inline: 16px;
+    }
+
+    .user-information,
+    .backup-information {
+        width: 100%;
+        min-width: 0;
+        max-width: 600px;
+        margin-inline: 0;
+        padding-inline: clamp(14px, 5vw, 36px);
+        box-sizing: border-box;
+    }
+
+    .user-information > div,
+    .backup-information > div {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 4px 12px;
+    }
+
+    .user-information > div > input:not([type="checkbox"], [type="hidden"]),
+    .backup-information > div > input {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 44px;
+        padding: 6px 8px;
+        box-sizing: border-box;
+        font-size: 1rem;
+    }
+
+    .user-information > div > span[id^="error_"],
+    .backup-information > div > span[id^="error_"] {
+        grid-column: 2;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .user-information > div:has(> #check) {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    #error_main {
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 560px) {
+    .user-information > div,
+    .backup-information > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .user-information > div > span[id^="error_"],
+    .backup-information > div > span[id^="error_"] {
+        grid-column: 1;
+    }
+}

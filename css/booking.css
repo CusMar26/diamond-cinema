@@ -316,9 +316,7 @@ seat is not disabled.*/
 }
 
 
-/* ==================================================
-   3. BOOKING SUMMARY
-   ================================================== */
+/* 3) booking summary */
 
 .movie-booking-summary {
     display: flex;
@@ -431,4 +429,218 @@ seat is not disabled.*/
 #return-button:hover{
     text-decoration: underline;
     text-underline-offset: 5px;
+}
+
+
+
+/*=====Seat styles=====*/
+
+/* Main seat container */
+#seat-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Each horizontal seat row */
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Shared seat appearance */
+.seat {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Regular seats: rows A to D */
+.seat.regular {
+    background-color: #254B88;
+}
+
+/* Premium seats: rows E and F */
+.seat.premium {
+    background-color: #6478B6;
+}
+
+/* Selected seats (Stage 4.2) */
+.seat.selected {
+    background-color: #EABF4A;
+    color: #020C45;
+}
+
+/* Unavailable seats (Stage 4.3) */
+.seat:disabled {
+    background-color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+
+
+/* Compact navigation and footer */
+@media (max-width: 700px) {
+    .header-container {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 12px;
+        padding-inline: 0;
+        box-sizing: border-box;
+    }
+
+    #home_logo {
+        width: min(160px, 100%);
+    }
+
+    .main-navigation {
+        grid-column: 1;
+        width: 100%;
+        padding: 4px 8px;
+        box-sizing: border-box;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 0 4px;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-inline: 8px;
+        text-align: center;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-organizer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 16px;
+    }
+
+    .footer-details {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 375px) {
+    .footer-organizer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    main {
+        margin: 32px 12px 56px;
+    }
+
+    .movie-booking-details,
+    .seat-selection,
+    .movie-booking-summary {
+        padding: 20px;
+    }
+
+    .movie-booking-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .movie-booking-details form,
+    .movie-booking-details fieldset,
+    .screening-row > div {
+        min-width: 0;
+    }
+
+    .movie-booking-details fieldset {
+        padding: 14px;
+    }
+
+    .screening-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .movie-booking-details select,
+    .movie-booking-details input[type="date"] {
+        min-width: 0;
+        font-size: 1rem;
+    }
+
+    #return-button {
+        margin-left: 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .screening-row,
+    .summary-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .summary-details {
+        overflow-wrap: anywhere;
+    }
+
+    #proceed-payment {
+        width: 100%;
+    }
+
+    .seat-selection {
+        padding-inline: 8px;
+    }
+
+    #seat-container {
+        align-items: flex-start;
+        overflow-x: auto;
+        padding: 4px;
+    }
+
+    .seat-row {
+        display: grid;
+        grid-template-columns: repeat(8, 40px);
+        gap: 4px;
+        justify-content: start;
+        margin-inline: auto;
+    }
+
+    .seat {
+        box-sizing: border-box;
+    }
+
+    .cinema-screen {
+        width: min(100%, 348px);
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 410px) {
+    main {
+        margin-inline: 6px;
+    }
+
+    .seat-selection {
+        padding-inline: 4px;
+    }
+
+    #seat-container {
+        padding-inline: 2px;
+    }
+
+    .seat-row {
+        gap: 2px;
+    }
+
+    .cinema-screen {
+        max-width: 334px;
+    }
 }
