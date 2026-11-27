@@ -1,14 +1,3 @@
-
-/* ==================================================
-   1. GLOBAL SETTINGS
-   ================================================== */
-
-* {
-    box-sizing: border-box;
-} /*ensures that padding does not affect
-the width set for every element in the HTML. Thus, 
-making things uniform.*/
-
 html{
     background-color: rgb(154, 157, 160);
 }
@@ -16,81 +5,17 @@ body {
     margin: 0 auto;
     font-family: Arial, sans-serif;
     color: white;
-    max-width: 1300px;
-    max-height: auto;
-    background-color: #020C45;
+    max-width: none;
+    max-height: none;
+    background: linear-gradient(rgb(12, 36, 57),rgb(0, 5, 105),rgb(12, 36, 57) )
 }
-
-/*sets a default text color and
-background color*/
-
-/*default was done so because majority
-of the information within the page
-is written in white text. */
-
-/*any texts must then be overwritten*/
-
-
-
-
-/* ==================================================
-   2. SHARED WEBSITE STYLES
-   ================================================== */
-
-
-/* --------------------------------------------------
-   2.1 Shared Container Dimensions
-   -------------------------------------------------- */
-
-.header-container, 
-.first-bottom-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-left: 24px;
-}
-
-.first-bottom-container a:hover { /*to signify that that button is being selected*/
-    text-decoration: underline;
-    text-underline-offset: 5px; 
-    /*how close underline is when hovered over.*/
-}
-
-
-/* --------------------------------------------------
-   2.2 Header
-   -------------------------------------------------- */
 
 .site-header {
     padding: 14px 14px;
     background-color:rgba(0, 2, 40, 0.71);
 }
 
-
-
-.header-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    align-items: center;
-}
-
-#home_logo {
-    display: block;
-    width: 200px;
-    height: auto;
-}
-
-
-/* --------------------------------------------------
-   2.3 Navigation Bar
-   -------------------------------------------------- */
-
-.main-navigation {
-    grid-column: 2;
-    background-color: white;
-    border-radius: 30px;
-    padding: 16px 28px;
-}
+/*NAVIGATION*/
 
 .nav-links {
     display: flex;
@@ -117,6 +42,31 @@ is written in white text. */
     /*how close underline is when hovered over.*/
 }
 
+
+.main-navigation {
+    grid-column: 2;
+    background-color: white;
+    border-radius: 30px;
+    padding: 16px 28px;
+}
+
+#home_logo {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    
+    width: 100%;
+    width: 1400px;
+    margin: 0 auto;
+    padding-left: 24px;
+
+}
 
 /* --------------------------------------------------
    2.4 Footer
@@ -197,20 +147,23 @@ is written in white text. */
    3.3 Bottom Introduction Strip
    -------------------------------------------------- */
 
-.first-bottom-container {
+.first-bottom{
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+   .first-bottom-container {
     display: flex;
     align-items: center;
     gap: 100px;
-    padding-top: 45px;
-    padding-left: 45px;
-    padding-bottom: 45px;
+    justify-content: center;
 }
 
 .first-bottom-container p {
     margin: 0;
     width: 700px;
     font-size: 19px;
-    line-height: 1.4;
+    line-height: 1.4;  
 }
 
 
@@ -226,12 +179,17 @@ is written in white text. */
     width: 200px;
     height: 70px;
     padding: 16px 24px;
+    border-radius: 5px;
 
-    background-color: #00167A;
+    background-color: #1030be;
     color: white;
     text-decoration: none;
     font-size: 24px;
     font-weight: bold;
+}
+
+.book-button:hover{
+    background-color: #001366;
 }
 
 
@@ -292,6 +250,7 @@ with the main page*/
     min-width: 220px;
     border-radius: 20px;
     height: 370px;
+    padding-bottom: 30px;
 
     display: grid;
     grid-template-rows: 2fr 1fr 1fr;
@@ -355,6 +314,7 @@ allows organization of movie name and rating*/
     height: 15px;
     padding: 15px;
     margin-left: 25px;
+    border-radius: 5px;
 
     background-color: #00167A;
     color: white;
@@ -362,7 +322,6 @@ allows organization of movie name and rating*/
     font-size: 12px;
     font-weight: bold;
 }
-
 
 
 
@@ -487,13 +446,18 @@ allows organization of movie name and rating*/
     padding: 15px;
     margin-top: 20px;
     margin-left: 80px;
+    border-radius: 5px;
 
-    background-color: #00167A;
+    background-color: #1330b2;
     color: white;
     text-decoration: none;
     font-size: 20px;
     font-weight: bold;
     white-space: nowrap;
+}
+
+.button-experience:hover{
+    background-color: #00146b;
 }
 
 

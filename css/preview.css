@@ -6,7 +6,8 @@ body {
     margin: 0 auto;
     font-family: Arial, sans-serif;
     color: white;
-    max-width: 1300px;
+    max-width: none;
+    max-height: none;
     background: linear-gradient(rgb(12, 36, 57),rgb(0, 5, 105),rgb(12, 36, 57) )
 }
 
@@ -60,14 +61,13 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
-
+    
     width: 100%;
-    max-width: 1200px;
+    width: 1400px;
     margin: 0 auto;
     padding-left: 24px;
-    box-sizing: border-box;
-}
 
+}
 
 /*FOOTER*/
 

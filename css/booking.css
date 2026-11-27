@@ -1,18 +1,18 @@
-html {
+hhtml{
     background-color: rgb(154, 157, 160);
 }
-
 body {
     margin: 0 auto;
     font-family: Arial, sans-serif;
     color: white;
-    max-width: 1300px;
-    background: linear-gradient(rgb(12, 36, 57), rgb(0, 5, 105), rgb(12, 36, 57))
+    max-width: none;
+    max-height: none;
+    background: linear-gradient(rgb(12, 36, 57),rgb(0, 5, 105),rgb(12, 36, 57) )
 }
 
 .site-header {
     padding: 14px 14px;
-    background-color: rgba(0, 2, 40, 0.71);
+    background-color:rgba(0, 2, 40, 0.71);
 }
 
 /*NAVIGATION*/
@@ -33,13 +33,12 @@ body {
     text-decoration: none;
     font-size: 16px;
     font-weight: 600;
-    white-space: nowrap;
-    /*so text wont move to a next line*/
+    white-space: nowrap; /*so text wont move to a next line*/
 }
 
 .nav-links a:hover {
     text-decoration: underline;
-    text-underline-offset: 8px;
+    text-underline-offset: 8px; 
     /*how close underline is when hovered over.*/
 }
 
@@ -61,14 +60,13 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
-
+    
     width: 100%;
-    max-width: 1200px;
+    width: 1400px;
     margin: 0 auto;
     padding-left: 24px;
-    box-sizing: border-box;
-}
 
+}
 
 /*FOOTER*/
 
@@ -108,7 +106,7 @@ main {
 .seat-selection,
 .movie-booking-summary {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto 30px auto;
     padding: 30px;
 
