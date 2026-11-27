@@ -157,10 +157,10 @@ body {
     width: 150px;
     border-radius: 15px;
     display: flex;
-    justify-content: center;
     align-items: flex-end;
     font-weight: bold;
     margin-left: 40px; 
+    margin-top: 20px;
 
     text-decoration: none;
 }

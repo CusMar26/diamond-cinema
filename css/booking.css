@@ -415,7 +415,6 @@ seat is not disabled.*/
     height: 50px;
     width: 150px;
     display: flex;
-    justify-content: center;
     align-items: flex-end;
     font-weight: bold;
     margin-left: 40px; 
@@ -481,9 +480,26 @@ seat is not disabled.*/
     cursor: not-allowed;
 }
 
+/*Row label formatting*/
+
+.row-label {
+    width: 25px;
+    min-width: 25px;
+    text-align: center;
+    padding-top: 11px; /*adjust row label height*/
+    font-weight: bold;
+    color: #020C45;
+}
 
 
 /* Compact navigation and footer */
+
+@media (max-width: 480px) {
+    .seat-row {
+        grid-template-columns: 25px repeat(8, 40px);
+    }
+}
+
 @media (max-width: 700px) {
     .header-container {
         grid-template-columns: minmax(0, 1fr);

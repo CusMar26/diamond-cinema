@@ -227,6 +227,42 @@ const minimumDate = `${year}-${month}-${day}`;
 movieDate.min = minimumDate; // min pertains to the min in html though not declared there min directly
 
 
+
+/*  7) Update screening details summary */
+
+// we don't need to retrieve the date and time dropdowns again because already declared
+
+// Retrieves the cinema branch dropdown.
+const branchSelect = document.getElementById("branch");
+
+// Retrieves the Booking Summary elements.
+const summaryLocation = document.getElementById("summary-location");
+const summaryDate = document.getElementById("summary-date");
+const summaryTime = document.getElementById("summary-time");
+
+
+// Updates the selected cinema branch.
+branchSelect.addEventListener("change", function() {
+
+    summaryLocation.textContent =
+        branchSelect.options[branchSelect.selectedIndex].textContent;
+
+});
+
+// Updates the selected movie date.
+movieDate.addEventListener("change", function() {
+
+    summaryDate.textContent = movieDate.value;
+
+});
+
+// Updates the selected movie showtime.
+timeSelect.addEventListener("change", function() {
+
+    summaryTime.textContent = formatTime(timeSelect.value);
+
+});
+
 /*========================Cinema Seats=================================*/
 
 
@@ -241,6 +277,76 @@ const seatRows = ["A", "B", "C", "D", "E", "F"];
 // Defines how many seats each row contains.
 const seatsPerRow = 8;
 
+// Stores the IDs of seats selected by the customer.
+const selectedSeats = []; // For seat SELECTION
+
+
+/* 9) Booking Summary Elements */
+
+// Retrieves the HTML elements that display booking information.
+const selectedSeatsDisplay = document.getElementById("selected-seats");
+
+const regularCountDisplay = document.getElementById("regular-count");
+
+const premiumCountDisplay = document.getElementById("premium-count");
+
+const totalPriceDisplay = document.getElementById("total-price");
+
+
+
+/* 10) Update Booking Summary */
+
+function updateBookingSummary() {
+
+    // Stores the number of selected regular and premium seats.
+    let regularCount = 0;
+    let premiumCount = 0;
+
+    // Loops through every selected seat.
+    selectedSeats.forEach(function(seatId) {
+
+        // Retrieves the first character of the seat ID.
+        const row = seatId.charAt(0);
+
+        // Determines the type of seat.
+        if (row === "E" || row === "F") {
+
+            premiumCount++;
+
+        } else {
+
+            regularCount++;
+
+        }
+
+    });
+
+    // Calculates the total ticket price.
+    const totalPrice = (regularCount * 45) + (premiumCount * 65);
+
+    // Displays the selected seat IDs.
+    if (selectedSeats.length === 0) {
+
+        selectedSeatsDisplay.textContent = "No seats selected";
+
+    } else {
+
+        selectedSeatsDisplay.textContent = selectedSeats.join(", ");
+
+    }
+
+    // Updates the number of regular and premium seats.
+    regularCountDisplay.textContent = regularCount;
+    premiumCountDisplay.textContent = premiumCount;
+
+    // Updates the total price.
+    totalPriceDisplay.textContent = totalPrice;
+
+}
+
+/*================================================*/
+
+
 // Loops through each row.
 seatRows.forEach(function(row) { //outer loop
 
@@ -249,6 +355,18 @@ seatRows.forEach(function(row) { //outer loop
 
     // Assigns a class for CSS styling.
     rowContainer.classList.add("seat-row");
+    
+    // NEW: Creates the row label (A, B, C, D, E, F).
+    const rowLabel = document.createElement("span");
+
+    // Sets the displayed letter based on the current row.
+    rowLabel.textContent = row;
+
+    // Adds a class so we can style the label in CSS.
+    rowLabel.classList.add("row-label");
+
+    // Places the label at the beginning of the row.
+    rowContainer.appendChild(rowLabel);
 
     // Generates eight seats for the current row.
     for (let seatNumber = 1; seatNumber <= seatsPerRow; seatNumber++) { //inner loop
@@ -278,8 +396,46 @@ seatRows.forEach(function(row) { //outer loop
             seat.classList.add("regular");
         }
 
-        // Adds the new seat to the current row.
-        rowContainer.appendChild(seat);
+
+        // Customer Seat Selection Detection //
+
+
+        /* Detects when the customer clicks a seat. */
+        seat.addEventListener("click", function() {
+
+            // Retrieves the unique ID of the clicked seat.
+            const clickedSeat = seat.dataset.seatId;
+
+            // Checks whether the seat is already selected.
+            if (selectedSeats.includes(clickedSeat)) {
+
+                // Removes the seat from the array.
+                const index = selectedSeats.indexOf(clickedSeat);
+                selectedSeats.splice(index, 1);
+
+                // Removes the selected styling.
+                seat.classList.remove("selected");
+
+            } else {
+
+                // Adds the seat ID to the array.
+                selectedSeats.push(clickedSeat);
+
+                // Applies the selected styling.
+                seat.classList.add("selected");
+            }
+
+            updateBookingSummary();
+
+            // Displays the current selection for testing.
+            console.log("Selected Seats:", selectedSeats);
+
+            });
+
+
+
+                // Adds the new seat to the current row.
+                rowContainer.appendChild(seat);
 
     }
 
