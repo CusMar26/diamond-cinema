@@ -468,8 +468,7 @@ if (validBooking && storedConfirmation) {
 
 /* 11) Download Booking Receipt  */
 
-const downloadReceipt =
-    document.getElementById("download-receipt");
+const downloadReceipt = document.getElementById("download-receipt");
 
 downloadReceipt.addEventListener("click", function() {
 
