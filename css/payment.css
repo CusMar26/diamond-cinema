@@ -1,0 +1,247 @@
+html{
+    background-color: rgb(154, 157, 160);
+}
+body {
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: white;
+    max-width: none;
+    max-height: none;
+    background: linear-gradient(rgb(12, 36, 57),rgb(0, 5, 105),rgb(12, 36, 57) )
+}
+
+.site-header {
+    padding: 14px 14px;
+    background-color:rgba(0, 2, 40, 0.71);
+}
+
+/*NAVIGATION*/
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.nav-links a {
+    color: rgb(0, 5, 105);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap; /*so text wont move to a next line*/
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px; 
+    /*how close underline is when hovered over.*/
+}
+
+
+.main-navigation {
+    grid-column: 2;
+    background-color: white;
+    border-radius: 30px;
+    padding: 16px 28px;
+}
+
+#home_logo {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    
+    width: 100%;
+    width: 1400px;
+    margin: 0 auto;
+    padding-left: 24px;
+
+}
+
+/*return button*/
+
+#return-button {
+    color: white;
+    height: 50px;
+    width: 150px;
+    display: flex;
+    align-items: flex-end;
+    font-weight: bold;
+    margin-left: 40px; 
+    margin-top: 20px;
+
+    text-decoration: none;
+}
+
+#return-button:hover{
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/*FOOTER*/
+
+.footer-organizer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.footer-details p {
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+.site-footer {
+
+    padding: 20px 24px;
+    background-color:rgb(0, 2, 40);
+}
+
+.footer-label {
+    font-weight: bold;
+}
+
+
+
+/* Payment Page Layout */
+
+.payment-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Left: Payment Details */
+/* Right: Booking Summary */
+
+.payment-details,
+.payment-summary {
+    min-width: 0;
+    padding: 30px;
+    background-color: #f8f9fd;
+    border: 1px solid #364476;
+    color: rgb(0, 5, 105);
+    border-radius: 12px;
+}
+
+/* Payment Method Options */
+
+.payment-methods {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.payment-methods legend {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #7580AD;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.payment-option:has(input:checked) { /* highlights user selected border */
+    border-color: #E8BD54;
+    
+}
+
+#payment-form .payment-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: #E8BD54;
+}
+
+/* Applies the exact same 16px row gap to both stacked groups */
+.user-input-details,
+.payment-row {
+    display: grid;
+    row-gap: 16px;
+}
+
+/* Keeps the gap between Card Number and Expiry Date consistent */
+.user-input-details {
+    margin-bottom: 16px;
+}
+
+/* Keeps each label and input aligned side-by-side */
+.payment-field {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr;
+    column-gap: 20px;
+    align-items: center;
+}
+
+input{
+    padding: 8px;
+}
+
+#cvv, #expiry {
+    width: 80px; 
+}
+
+#card-name,
+#card-number {
+    width: 85%;
+}
+
+#confirm-payment{
+    padding: 15px 5px;
+    width: 300px;    
+    font-size: 15px;
+    font-weight: bold;
+
+    background-color: rgb(0, 5, 105);
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    margin-left: 50px;
+
+    display: block;
+    margin: 0 auto;
+
+}
+
+#confirm-payment:hover{
+    background-color: #2b3e94;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-details,
+    .payment-summary {
+        padding: 20px;
+    }
+}

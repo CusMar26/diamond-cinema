@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Section</title>
+    <link rel="stylesheet" href="/css/payment.css">
+    <script src="/js/payment.js"></script>
+</head>
+<body>
+
+    <header class="site-header"> <!--Flex-->
+        <div class="header-container">
+            <a href="index.html">
+                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+            </a>
+
+            <nav class="main-navigation">
+                <ul class="nav-links">
+                    <li><a href="/html/index.html">Home</a></li>
+                    <li><a href="/html/product.html">Movies</a></li>
+                    <li><a href="/html/subscribe.html">Subscribe</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <a href="../html/booking.html" id="return-button">Return to Booking ↩</a>
+
+    
+    <main class="payment-container">
+
+        <h1>Complete Your Booking</h2>
+
+        <div class="payment-layout">
+
+            <!-- LEFT COLUMN -->
+            <section class="payment-details">
+
+                <h2>Payment Details</h2>
+
+                    
+                <form id="payment-form">
+
+                    <!-- Payment Method -->
+                    <fieldset class="payment-methods">
+                        <legend>Select Payment Method</legend>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method"
+                                value="visa" required>
+                            Visa
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method"
+                                value="mastercard">
+                            Mastercard 
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method"
+                                value="amex">
+                            American Express
+                        </label>
+                    </fieldset>
+
+                    <div class = "user-input-details">
+                        <!-- Cardholder Name -->
+                        <div class = "payment-field">
+                            <label for="card-name">Cardholder Name</label>
+                            <input type="text" id="card-name"
+                                placeholder="Demo cardholder name" required>
+                        </div>
+
+                        <!-- Card Number -->
+                        <div class = "payment-field">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number"
+                                placeholder="Fictional test card number"
+                                inputmode="numeric" required>
+                        </div>
+                    </div>
+
+                    <!-- Expiry and CVV -->
+                    <div class="payment-row">
+
+                        <div class = "payment-field">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry"
+                                placeholder="MM/YY" required>
+                        </div>
+
+                        <div class = "payment-field">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv"
+                                placeholder="Demo CVV" required>
+                        </div>
+
+                    </div>
+
+                    <p class="payment-notice">
+                        (Demo only. Do not enter real payment card information.)
+                    </p>
+
+                    <button type="submit" id="confirm-payment">
+                        Confirm Demo Payment
+                    </button>
+
+                </form>
+
+
+            </section>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="payment-summary">
+
+                <h2 class= "payment-total">Booking Summary</h2>
+
+                <p>Movie: <span id="payment-movie">Not selected</span></p>
+                <p>Branch: <span id="payment-branch">Not selected</span></p>
+                <p>Date: <span id="payment-date">Not selected</span></p>
+                <p>Time: <span id="payment-time">Not selected</span></p>
+                <p>Seats: <span id="payment-seats">Not selected</span></p>
+                <p>Regular Tickets: <span id="payment-regular">0</span></p>
+                <p>Premium Tickets: <span id="payment-premium">0</span></p>
+
+                <hr>
+
+                <h3>Total: <span id="payment-total">0</span> QAR</h3>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+
+
+    <footer class="site-footer">
+
+        <div class="footer-organizer">
+
+            <div class="footer-details">
+                <p class="footer-label">Copyright</p>
+                <p>© 2026 Diamond Cinema. All rights reserved.</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Email</p>
+                <p>info@diamondcinema.com</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Phone Number</p>
+                <p>+974 4400 1234</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-label">Established</p>
+                <p>Since 2007</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

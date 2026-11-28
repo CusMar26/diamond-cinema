@@ -598,7 +598,11 @@ proceedPaymentButton.addEventListener("click", function() {
     );
 
     // Step 4: Navigate to payment page.
-    // window.location.href = "payment.html";
+    window.location.href = "payment.html";
+
+
+    // use this instead of <a> because we are performing validation, 
+    // and creating a booking object, and saving before navigating.
 
 });
 
