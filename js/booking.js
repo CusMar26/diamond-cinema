@@ -161,7 +161,7 @@ const timeSelect = document.getElementById("time");
 // Retrieves the screening times for the selected movie. Else, empty array used
 const selectedShowtimes = showtimes[movieId] || [];
 
-/* Functiont that converts 24-hour time into 12-hour AM/PM format */
+/* Function that converts 24-hour time into 12-hour AM/PM format */
 
 function formatTime(time24) {
     const parts = time24.split(":");    // split detects ":" then splits values based on there. Ex: "13:00" becomes "13","00"
@@ -187,6 +187,8 @@ function formatTime(time24) {
 
     return formattedHour + ":" + minutes + " " + period;
 }
+
+
 
 
 // Goes through each showtime in the selected movie's array. (Loops through array once)
@@ -441,6 +443,162 @@ seatRows.forEach(function(row) { //outer loop
 
     // Adds the completed row to the seat container.
     seatContainer.appendChild(rowContainer);
+
+});
+
+
+/* =============STAGE 5 — BOOKING VALIDATION AND PAYMENT ========*/
+
+/* 11) Validate Booking Details */
+
+const proceedPaymentButton =
+    document.getElementById("proceed-payment");
+
+const screeningForm =
+    document.getElementById("screening-form");
+
+function validateBooking() {
+
+    // Checks whether a valid movie was selected.
+    if (!selectedMovie) {
+        alert("Please select a valid movie.");
+        return false;
+    }
+
+    // Retrieves the current local date and time.
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    // Updates the minimum date before validation.
+    movieDate.min = `${year}-${month}-${day}`;
+
+    // Checks required form fields.
+    if (!screeningForm.reportValidity()) {
+        return false;
+    }
+
+    // Checks that the showtime belongs to the movie.
+    if (!selectedShowtimes.includes(timeSelect.value)) {
+        alert("Please select a valid showtime.");
+        return false;
+    }
+
+    // Combines the selected date and showtime.
+    const screeningDateTime = new Date(
+        movieDate.value + "T" + timeSelect.value + ":00"
+    );
+
+    // Checks that the screening is still in the future.
+    if (
+        Number.isNaN(screeningDateTime.getTime()) ||
+        screeningDateTime <= now
+    ) {
+        alert("Please select a future screening time.");
+        return false;
+    }
+
+    // Checks whether the customer selected any seats.
+    if (selectedSeats.length === 0) {
+        alert("Please select at least one seat.");
+        return false;
+    }
+
+    return true;
+}
+
+
+
+
+/* 12) Calculate Booking Totals */
+
+function calculateBookingTotal() {
+
+    let regularCount = 0;
+    let premiumCount = 0;
+
+    selectedSeats.forEach(function(seatId) {
+
+        const row = seatId.charAt(0);
+
+        if (row === "E" || row === "F") {
+            premiumCount++;
+        } else {
+            regularCount++;
+        }
+
+    });
+
+    return {
+        regularCount: regularCount,
+        premiumCount: premiumCount,
+        totalPrice: (regularCount * 45) + (premiumCount * 65)
+    };
+}
+
+/* 13) Create Booking Data */
+
+function createBookingData() {
+
+    const totals = calculateBookingTotal();
+
+    const branchName =
+        branchSelect.options[branchSelect.selectedIndex].textContent;
+
+    const bookingData = {
+        movieId: movieId,
+        movieTitle: selectedMovie.title,
+        branch: branchName,
+        date: movieDate.value,
+        time: timeSelect.value,
+        seats: [...selectedSeats],
+        regularCount: totals.regularCount,
+        premiumCount: totals.premiumCount,
+        totalPrice: totals.totalPrice
+    };
+
+    return bookingData;
+}
+
+
+
+
+/* 14) Proceed to Payment */
+
+/* Transfers information to payment.html */
+
+proceedPaymentButton.addEventListener("click", function() {
+
+    // Step 1: Validate booking.
+    if (!validateBooking()) {
+        return;
+    }
+
+    // Debugging: Displays the seats before saving.
+    console.log("Seats before saving:", selectedSeats);
+
+    // Step 2: Collect booking information.
+    const bookingData = createBookingData();
+
+    // Step 3: Store booking information.
+    sessionStorage.setItem(
+        "bookingData",
+        JSON.stringify(bookingData)
+    );
+
+    // Debugging: Displays the object before serialization.
+    console.log("Booking saved:", bookingData);
+
+    // Debugging: Retrieves the actual stored object.
+    console.log(
+        "Stored Booking:",
+        JSON.parse(sessionStorage.getItem("bookingData"))
+    );
+
+    // Step 4: Navigate to payment page.
+    // window.location.href = "payment.html";
 
 });
 
