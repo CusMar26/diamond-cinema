@@ -62,7 +62,7 @@ body {
     align-items: center;
     
     width: 100%;
-    width: 1400px;
+    max-width: 1400px;
     margin: 0 auto;
     padding-left: 24px;
 
@@ -262,9 +262,89 @@ input{
 }
 
 
+
+/* Receipt Design */
+
+#receipt {
+    background-color: white;
+    color: rgb(0, 5, 105);
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+#download-receipt{
+    margin-top: 20px;
+    padding: 20px 15px;
+    width: 100%;
+    max-width: 200px;
+
+    border: none;
+    border-radius: 5px;
+    color:white;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: #0b29e6;
+
+    cursor: pointer;
+}
+
+#download-receipt:hover{
+    background-color: #2b3e94;
+}
+
+#receipt h2 {
+    text-align: center;
+    color: rgb(0, 5, 105);
+}
+
+#receipt h3 {
+    color: rgb(0, 5, 105);
+}
+
+#receipt p {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    padding: 8px 0;
+}
+
+#receipt span,
+#receipt strong {
+    text-align: left;
+}
+
+
+
+/* Receipt Only Page */
+
+.payment-complete .payment-layout,
+.payment-complete #payment-title {
+    display: none;
+}
+
+/* Center Receipt */
+
+.payment-complete {
+    min-height: 100vh;
+}
+
+.payment-complete .payment-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.payment-complete #booking-confirmation {
+    margin: 0;
+    text-align: center;
+}
+
 /* Mobile Layout */
 
 @media (max-width: 768px) {
+
     .payment-layout {
         grid-template-columns: 1fr;
     }
@@ -273,4 +353,60 @@ input{
     .payment-summary {
         padding: 20px;
     }
+
+    .payment-complete .payment-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #receipt {
+        padding: 20px;
+    }
+
+    #receipt p {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+/* Printed PDF Design */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt,
+    #receipt * {
+        visibility: visible;
+    }
+
+    #receipt {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        margin: 0;
+        background: white;
+        color: rgb(0, 5, 105);
+    }
+
+    #receipt p {
+        margin: 6px 0;
+        padding: 4px 0;
+    }
+
 }

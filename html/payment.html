@@ -116,7 +116,7 @@
                     </p>
 
                     <button type="submit" id="confirm-payment">
-                        Confirm Payment
+                        Confirm Demo Payment
                     </button>
 
                 </form>
@@ -146,28 +146,85 @@
         </div>
 
 
-
         <!-- Booking Confirmation -->
 
         <section id="booking-confirmation" hidden>
 
-            <h2>Booking Confirmed!</h2>
+            
 
+            <h2>Booking Confirmed!</h2>
             <p>Your demo payment was successful.</p>
 
-            <p>
-                Booking Reference:
-                <strong id="booking-reference"></strong>
-            </p>
+            <!-- Receipt Information -->
+            <div id="receipt">
 
-            <p>
-                Payment Method:
-                <span id="confirmed-method"></span>
-            </p>
+                <h1>Official Booking Receipt</h1>
 
-            <p>Thank you for choosing Diamond Cinema!</p>
+                <p>
+                    Booking Reference:
+                    <strong id="booking-reference"></strong>
+                </p>
+
+                <hr>
+
+                <p>
+                    Movie:
+                    <span id="receipt-movie"></span>
+                </p>
+
+                <p>
+                    Cinema:
+                    <span id="receipt-branch"></span>
+                </p>
+
+                <p>
+                    Date:
+                    <span id="receipt-date"></span>
+                </p>
+
+                <p>
+                    Showtime:
+                    <span id="receipt-time"></span>
+                </p>
+
+                <p>
+                    Seats:
+                    <span id="receipt-seats"></span>
+                </p>
+
+                <p>
+                    Regular Tickets:
+                    <span id="receipt-regular"></span>
+                </p>
+
+                <p>
+                    Premium Tickets:
+                    <span id="receipt-premium"></span>
+                </p>
+
+                <p>
+                    Payment Method:
+                    <span id="confirmed-method"></span>
+                </p>
+
+                <hr>
+
+                <h3>
+                    Total Paid:
+                    <span id="receipt-total"></span> QAR
+                </h3>
+
+                <p>Thank you for choosing Diamond Cinema!</p>
+
+            </div>
+
+            <!-- Download Button -->
+            <button type="button" id="download-receipt">
+                Download Receipt (PDF)
+            </button>
 
         </section>
+
 
 
     </main>

@@ -588,6 +588,9 @@ proceedPaymentButton.addEventListener("click", function() {
         JSON.stringify(bookingData)
     );
 
+    // Clears confirmation from the previous booking. -- So no reference id will be repeated
+    sessionStorage.removeItem("confirmedBooking");
+
     // Debugging: Displays the object before serialization.
     console.log("Booking saved:", bookingData);
 

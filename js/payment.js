@@ -265,9 +265,9 @@ function validatePayment() {
     const enteredDate = expiry.value.trim();
 
     if (!/^\d{2}\/\d{2}$/.test(enteredDate)) {
-        alert("Expiry date must follow MM/YY.");
-        return false;
-    }
+    alert("Expiry date must follow MM/YY.");
+    return false;
+}
 
     const parts = enteredDate.split("/");
 
@@ -316,27 +316,87 @@ function generateBookingReference() {
 }
 
 
-/* 8) Confirm Demo Payment */
+
+
+
+/* 8) Display Receipt Information */
+
+function displayReceipt() {
+
+    document.getElementById("receipt-movie").textContent =
+        bookingData.movieTitle;
+
+    document.getElementById("receipt-branch").textContent =
+        bookingData.branch;
+
+    document.getElementById("receipt-date").textContent =
+        bookingData.date;
+
+    document.getElementById("receipt-time").textContent =
+        formatTime(bookingData.time);
+
+    document.getElementById("receipt-seats").textContent =
+        bookingData.seats.join(", ");
+
+    document.getElementById("receipt-regular").textContent =
+        bookingData.regularCount;
+
+    document.getElementById("receipt-premium").textContent =
+        bookingData.premiumCount;
+
+    document.getElementById("receipt-total").textContent =
+        bookingData.totalPrice;
+
+}
+
+
+
+
+
+
+
+/* 9) Display Booking Confirmation */
 
 let paymentConfirmed = false;
 
+function showConfirmation(reference, method) {
+
+    bookingReference.textContent = reference;
+    confirmedMethod.textContent = method;
+
+    // Displays receipt information.
+    displayReceipt();
+
+    // Shows the confirmation section.
+    bookingConfirmation.hidden = false;
+
+    // Hides the payment form.
+    paymentForm.hidden = true;
+
+    // Applies the receipt-only page layout.
+    document.body.classList.add("payment-complete");
+
+    paymentConfirmed = true;
+}
+
+
+
+// Handles payment form submission.
 paymentForm.addEventListener("submit", function(event) {
 
-    // Prevents the form from refreshing or navigating.
     event.preventDefault();
 
-    // Prevents duplicate confirmation.
     if (paymentConfirmed) {
         return;
     }
 
-    // Checks whether booking information is valid.
+    // Checks the saved booking information.
     if (!validBooking) {
         alert("No valid booking found.");
         return;
     }
 
-    // Validates the payment details.
+    // Validates the demo payment details.
     if (!validatePayment()) {
         return;
     }
@@ -349,22 +409,78 @@ paymentForm.addEventListener("submit", function(event) {
     // Generates a booking reference.
     const reference = generateBookingReference();
 
-    // Displays confirmation information.
-    bookingReference.textContent = reference;
-    confirmedMethod.textContent = paymentMethod.value;
+    // Creates the confirmation object.
+    const confirmationData = {
+        reference: reference,
+        method: paymentMethod.value
+    };
 
-    // Shows booking confirmation.
-    bookingConfirmation.hidden = false;
+    // Saves the confirmation.
+    sessionStorage.setItem(
+        "confirmedBooking",
+        JSON.stringify(confirmationData)
+    );
 
-    // Hides payment form.
-    paymentForm.hidden = true;
+    // Displays the confirmation.
+    showConfirmation(reference, paymentMethod.value);
 
-    // Prevents another confirmation.
-    paymentConfirmed = true;
-
-    console.log("Demo payment confirmed:", reference);
+    console.log("Demo booking confirmed:", reference);
 
 });
+
+
+
+
+
+/* 10) Restore Previous Confirmation */
+
+const storedConfirmation =
+    sessionStorage.getItem("confirmedBooking");
+
+if (validBooking && storedConfirmation) {
+
+    try {
+
+        const confirmationData =
+            JSON.parse(storedConfirmation);
+
+        if (
+            typeof confirmationData.reference === "string" &&
+            typeof confirmationData.method === "string"
+        ) {
+
+            showConfirmation(
+                confirmationData.reference,
+                confirmationData.method
+            );
+
+        }
+
+    } catch (error) {
+
+        console.log("Unable to restore confirmation:", error);
+
+    }
+
+}
+
+
+
+/* 11) Download Booking Receipt  */
+
+const downloadReceipt =
+    document.getElementById("download-receipt");
+
+downloadReceipt.addEventListener("click", function() {
+
+    if (!paymentConfirmed) {
+        return;
+    }
+
+    window.print(); //opens windows printing interface
+
+});
+
 
 
 /* ===== return fix =====*/
