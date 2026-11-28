@@ -34,16 +34,19 @@ I first created a draft of the website in Canva. From there, I visualized the la
 Creating a concrete plan before creating anything.
 
 Throughout the development process, I encountered several challenges, including aligning elements properly, resolving conflicting CSS styles, and
-understanding how to use certain CSS properties, such as box-shadow. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini
+understanding how to use certain CSS properties, such as box-shadow, iframe, and more. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini
 as learning resources. These tools helped me understand unfamiliar concepts, explore different approaches, and learn how to apply CSS properties
 effectively while maintaining a hands-on approach to developing the website.
 
+## Features:
 
+- Playable movie trailers embedded from YouTube.
+- Working seat booking page.
+- Printable PDF file of selected movie summary generated after submission of payment details.
 
 ## Project Status
 
-**In Development** — This project is being developed progressively as part of my coursework. Features, layouts, and functionality may change as I continue learning and
-improving the website.
+**Completed** - This project has been completed as of November 28, 2026 as it has completed coursework requirements. However, updates and changes may still be done in the future.
 
 ## Disclaimer
 
