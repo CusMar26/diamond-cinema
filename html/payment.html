@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Section</title>
     <link rel="stylesheet" href="/css/payment.css">
-    <script src="/js/payment.js" defer></script>
+    <script src="../js/payment.js" defer></script>
 </head>
 <body>
 
@@ -66,36 +66,47 @@
                         </label>
                     </fieldset>
 
-                    <div class = "user-input-details">
+                    
+                    <div class="user-input-details">
+
                         <!-- Cardholder Name -->
-                        <div class = "payment-field">
+                        <div class="payment-field">
                             <label for="card-name">Cardholder Name</label>
                             <input type="text" id="card-name"
-                                placeholder="Demo cardholder name" required>
+                                placeholder="CARDHOLDER NAME"
+                                required>
                         </div>
 
                         <!-- Card Number -->
-                        <div class = "payment-field">
+                        <div class="payment-field">
                             <label for="card-number">Card Number</label>
                             <input type="text" id="card-number"
-                                placeholder="Fictional test card number"
-                                inputmode="numeric" required>
+                                placeholder="1234 5678 9012 3456"
+                                maxlength="19"
+                                required>
                         </div>
+
                     </div>
 
                     <!-- Expiry and CVV -->
                     <div class="payment-row">
 
-                        <div class = "payment-field">
+                        <!-- Expiry Date -->
+                        <div class="payment-field">
                             <label for="expiry">Expiry Date</label>
                             <input type="text" id="expiry"
-                                placeholder="MM/YY" required>
+                                placeholder="MM/YY"
+                                maxlength="5"
+                                required>
                         </div>
 
-                        <div class = "payment-field">
+                        <!-- CVV -->
+                        <div class="payment-field">
                             <label for="cvv">CVV</label>
                             <input type="text" id="cvv"
-                                placeholder="Demo CVV" required>
+                                placeholder="123"
+                                maxlength="3"
+                                required>
                         </div>
 
                     </div>
@@ -133,6 +144,31 @@
             </aside>
 
         </div>
+
+
+
+        <!-- Booking Confirmation -->
+
+        <section id="booking-confirmation" hidden>
+
+            <h2>Booking Confirmed!</h2>
+
+            <p>Your demo payment was successful.</p>
+
+            <p>
+                Booking Reference:
+                <strong id="booking-reference"></strong>
+            </p>
+
+            <p>
+                Payment Method:
+                <span id="confirmed-method"></span>
+            </p>
+
+            <p>Thank you for choosing Diamond Cinema!</p>
+
+        </section>
+
 
     </main>
 

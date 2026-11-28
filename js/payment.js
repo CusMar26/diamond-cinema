@@ -70,18 +70,21 @@ function displayBookingSummary() {
 }
 
 
+
 /* 4) Check Booking Before Displaying */
 
-if (
-    !bookingData ||
-    typeof bookingData.movieTitle !== "string" ||
-    typeof bookingData.branch !== "string" ||
-    typeof bookingData.date !== "string" ||
-    typeof bookingData.time !== "string" ||
-    !Array.isArray(bookingData.seats) ||
-    bookingData.seats.length === 0 ||
-    typeof bookingData.totalPrice !== "number"
-) {
+const validBooking =
+    bookingData &&
+    typeof bookingData.movieTitle === "string" &&
+    typeof bookingData.movieId === "string" &&
+    typeof bookingData.branch === "string" &&
+    typeof bookingData.date === "string" &&
+    typeof bookingData.time === "string" &&
+    Array.isArray(bookingData.seats) &&
+    bookingData.seats.length > 0 &&
+    typeof bookingData.totalPrice === "number";
+
+if (!validBooking) {
 
     alert("No valid booking found. Please book a movie first.");
 
@@ -94,15 +97,286 @@ if (
 }
 
 
-/* 5) Prepare Payment Form for Stage 5.5 */
+
+/* 5) Payment Form Elements */
 
 const paymentForm = document.getElementById("payment-form");
 
-paymentForm.addEventListener("submit", function(event) {
+const cardName = document.getElementById("card-name");
+const cardNumber = document.getElementById("card-number");
+const expiry = document.getElementById("expiry");
+const cvv = document.getElementById("cvv");
 
-    // Prevents the browser from refreshing or navigating.
-    event.preventDefault();
+const bookingConfirmation =
+    document.getElementById("booking-confirmation");
 
-    // Payment validation and confirmation will be added in Stage 5.5.
+const bookingReference =
+    document.getElementById("booking-reference");
+
+const confirmedMethod =
+    document.getElementById("confirmed-method");
+
+
+
+
+
+
+
+/* Format Payment Inputs */
+
+// Cardholder Name - Automatically uppercase.
+cardName.addEventListener("input", function() {
+
+    cardName.value = cardName.value.toUpperCase();
+
+    // Removes numbers and symbols.
+    cardName.value = cardName.value.replace(/[^A-Z ]/g, "");
 
 });
+
+
+// Card Number - Automatically adds spaces.
+cardNumber.addEventListener("input", function() {
+
+    let number = cardNumber.value.replace(/\D/g, "");
+
+    // American Express uses 15 digits in this demo.
+    let maxDigits = 16;
+
+    const paymentMethod = document.querySelector(
+        'input[name="payment-method"]:checked'
+    );
+
+    if (paymentMethod && paymentMethod.value === "amex") {
+        maxDigits = 15;
+    }
+
+    number = number.slice(0, maxDigits);
+
+    // Separates the number into groups of four.
+    const groups = number.match(/.{1,4}/g);
+
+    if (groups) {
+        cardNumber.value = groups.join(" ");
+    } else {
+        cardNumber.value = "";
+    }
+
+});
+
+
+// Expiry Date - Automatically adds / after MM.
+expiry.addEventListener("input", function() {
+
+    let date = expiry.value.replace(/\D/g, "");
+
+    // Maximum four digits: MMYY.
+    date = date.slice(0, 4);
+
+    if (date.length >= 2) {
+        expiry.value = date.slice(0, 2) + "/" + date.slice(2);
+    } else {
+        expiry.value = date;
+    }
+
+});
+
+
+// CVV - Allows only three digits.
+cvv.addEventListener("input", function() {
+
+    let number = cvv.value.replace(/\D/g, "");
+
+    cvv.value = number.slice(0, 3);
+
+});
+
+
+// Clears the card number when changing card brands.
+const paymentMethods = document.querySelectorAll(
+    'input[name="payment-method"]'
+);
+
+paymentMethods.forEach(function(method) {
+
+    method.addEventListener("change", function() {
+        cardNumber.value = "";
+    });
+
+});
+
+
+
+
+
+
+/* 6) Validate Payment Details */
+
+function validatePayment() {
+
+    // Retrieves the selected payment method.
+    const paymentMethod = document.querySelector(
+        'input[name="payment-method"]:checked'
+    );
+
+    if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return false;
+    }
+
+    // Checks required HTML inputs.
+    if (!paymentForm.reportValidity()) {
+        return false;
+    }
+
+
+    /* Validate Cardholder Name */
+
+    const name = cardName.value.trim();
+    const lettersOnly = name.replace(/ /g, "");
+
+    if (
+        lettersOnly.length < 8 ||
+        !/^[A-Z ]+$/.test(name)
+    ) {
+        alert("Cardholder name must contain at least 8 letters.");
+        return false;
+    }
+
+
+    /* Validate Card Number */
+
+    const number = cardNumber.value.replace(/\D/g, "");
+
+    let requiredDigits = 16;
+
+    if (paymentMethod.value === "amex") {
+        requiredDigits = 15;
+    }
+
+    if (number.length !== requiredDigits) {
+        alert("Invalid card number length.");
+        return false;
+    }
+
+
+    /* Validate Expiry Date */
+
+    const enteredDate = expiry.value.trim();
+
+    if (!/^\d{2}\/\d{2}$/.test(enteredDate)) {
+        alert("Expiry date must follow MM/YY.");
+        return false;
+    }
+
+    const parts = enteredDate.split("/");
+
+    const month = Number(parts[0]);
+    const year = 2000 + Number(parts[1]);
+
+    const today = new Date();
+
+    // Checks that the month is valid.
+    if (month < 1 || month > 12) {
+        alert("Please enter a valid expiry month.");
+        return false;
+    }
+
+    // Checks whether the card has expired.
+    if (
+        year < today.getFullYear() ||
+        (year === today.getFullYear() &&
+         month < today.getMonth() + 1)
+    ) {
+        alert("The card expiry date has passed.");
+        return false;
+    }
+
+
+    /* Validate CVV */
+
+    if (!/^\d{3}$/.test(cvv.value)) {
+        alert("CVV must contain exactly 3 digits.");
+        return false;
+    }
+
+    return true;
+}
+
+
+
+/* 7) Generate Booking Reference */
+
+function generateBookingReference() {
+
+    const randomNumber =
+        Math.floor(100000 + Math.random() * 900000);
+
+    return "DC-" + randomNumber;
+}
+
+
+/* 8) Confirm Demo Payment */
+
+let paymentConfirmed = false;
+
+paymentForm.addEventListener("submit", function(event) {
+
+    // Prevents the form from refreshing or navigating.
+    event.preventDefault();
+
+    // Prevents duplicate confirmation.
+    if (paymentConfirmed) {
+        return;
+    }
+
+    // Checks whether booking information is valid.
+    if (!validBooking) {
+        alert("No valid booking found.");
+        return;
+    }
+
+    // Validates the payment details.
+    if (!validatePayment()) {
+        return;
+    }
+
+    // Retrieves the selected payment method.
+    const paymentMethod = document.querySelector(
+        'input[name="payment-method"]:checked'
+    );
+
+    // Generates a booking reference.
+    const reference = generateBookingReference();
+
+    // Displays confirmation information.
+    bookingReference.textContent = reference;
+    confirmedMethod.textContent = paymentMethod.value;
+
+    // Shows booking confirmation.
+    bookingConfirmation.hidden = false;
+
+    // Hides payment form.
+    paymentForm.hidden = true;
+
+    // Prevents another confirmation.
+    paymentConfirmed = true;
+
+    console.log("Demo payment confirmed:", reference);
+
+});
+
+
+/* ===== return fix =====*/
+
+/* Return to Booking */ 
+
+const returnButton = document.getElementById("return-button");
+
+if (validBooking && returnButton) {
+
+    returnButton.href =
+        "booking.html?movie=" + encodeURIComponent(bookingData.movieId);
+
+}
+

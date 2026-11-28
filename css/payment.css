@@ -233,6 +233,35 @@ input{
     background-color: #2b3e94;
 }
 
+
+
+/* Booking Confirmation */
+
+#booking-confirmation {
+    margin-top: 30px;
+    padding: 30px;
+    background-color: #101B56;
+    border: 1px solid #E8BD54;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#booking-confirmation h2 {
+    color: #E8BD54;
+}
+
+#booking-reference {
+    color: #E8BD54;
+    font-weight: bold;
+}
+
+/* Hidden Elements */
+
+[hidden] {
+    display: none;
+}
+
+
 /* Mobile Layout */
 
 @media (max-width: 768px) {
