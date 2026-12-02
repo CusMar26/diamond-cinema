@@ -124,7 +124,7 @@ const movies = {
         title: "Godzilla Minus Zero",
         director: "Takashi Yamazaki",
         actors: "Ryunosuke Kamiki, Minami Hamabe, Yuki Yamada",
-        trailer: "https://www.youtube.com/embed/kw0YhiqOPFg"
+        trailerWatchUrl: "https://www.youtube.com/watch?v=kw0YhiqOPFg"
     }
 };
 
@@ -166,6 +166,9 @@ if (selectedMovie) {
         trailer.title = selectedMovie.title + " trailer";
         trailer.src = selectedMovie.trailer;
         trailer.hidden = false;
+    } else if (selectedMovie.trailerWatchUrl) {
+        document.getElementById("trailer-watch-link").href = selectedMovie.trailerWatchUrl;
+        document.getElementById("trailer-fallback").hidden = false;
     }
 
 } else {
