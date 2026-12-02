@@ -201,6 +201,7 @@ paymentMethods.forEach(function(method) {
 
     method.addEventListener("change", function() {
         cardNumber.value = "";
+        clearPaymentError(cardNumber);
     });
 
 });
@@ -212,7 +213,30 @@ paymentMethods.forEach(function(method) {
 
 /* 6) Validate Payment Details */
 
+function showPaymentError(field, message) {
+    const error = document.getElementById(field.id + "-error");
+    error.textContent = message;
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+}
+
+function clearPaymentError(field) {
+    if (field.getAttribute("aria-invalid") === "true") {
+        document.getElementById(field.id + "-error").textContent = "";
+        field.removeAttribute("aria-invalid");
+    }
+}
+
+const paymentFields = [cardName, cardNumber, expiry, cvv];
+
+paymentForm.addEventListener("input", function(event) {
+    if (paymentFields.includes(event.target)) {
+        clearPaymentError(event.target);
+    }
+});
+
 function validatePayment() {
+    paymentFields.forEach(clearPaymentError);
 
     // Retrieves the selected payment method.
     const paymentMethod = document.querySelector(
@@ -220,7 +244,7 @@ function validatePayment() {
     );
 
     if (!paymentMethod) {
-        alert("Please select a payment method.");
+        paymentForm.reportValidity();
         return false;
     }
 
@@ -239,7 +263,7 @@ function validatePayment() {
         lettersOnly.length < 8 ||
         !/^[A-Z ]+$/.test(name)
     ) {
-        alert("Cardholder name must contain at least 8 letters.");
+        showPaymentError(cardName, "Cardholder name must contain at least 8 letters.");
         return false;
     }
 
@@ -255,7 +279,7 @@ function validatePayment() {
     }
 
     if (number.length !== requiredDigits) {
-        alert("Invalid card number length.");
+        showPaymentError(cardNumber, `Enter a card number with ${requiredDigits} digits.`);
         return false;
     }
 
@@ -265,9 +289,9 @@ function validatePayment() {
     const enteredDate = expiry.value.trim();
 
     if (!/^\d{2}\/\d{2}$/.test(enteredDate)) {
-    alert("Expiry date must follow MM/YY.");
-    return false;
-}
+        showPaymentError(expiry, "Expiry date must follow MM/YY.");
+        return false;
+    }
 
     const parts = enteredDate.split("/");
 
@@ -278,7 +302,7 @@ function validatePayment() {
 
     // Checks that the month is valid.
     if (month < 1 || month > 12) {
-        alert("Please enter a valid expiry month.");
+        showPaymentError(expiry, "Please enter a valid expiry month.");
         return false;
     }
 
@@ -288,7 +312,7 @@ function validatePayment() {
         (year === today.getFullYear() &&
          month < today.getMonth() + 1)
     ) {
-        alert("The card expiry date has passed.");
+        showPaymentError(expiry, "The card expiry date has passed.");
         return false;
     }
 
@@ -296,7 +320,7 @@ function validatePayment() {
     /* Validate CVV */
 
     if (!/^\d{3}$/.test(cvv.value)) {
-        alert("CVV must contain exactly 3 digits.");
+        showPaymentError(cvv, "CVV must contain exactly 3 digits.");
         return false;
     }
 

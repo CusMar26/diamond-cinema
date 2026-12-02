@@ -73,18 +73,20 @@
                         <!-- Cardholder Name -->
                         <div class="payment-field">
                             <label for="card-name">Cardholder Name</label>
-                            <input type="text" id="card-name" aria-describedby="payment-notice"
+                            <input type="text" id="card-name" aria-describedby="payment-notice card-name-error"
                                 placeholder="CARDHOLDER NAME"
                                 required>
+                            <span class="payment-error" id="card-name-error"></span>
                         </div>
 
                         <!-- Card Number -->
                         <div class="payment-field">
                             <label for="card-number">Card Number</label>
-                            <input type="text" id="card-number" inputmode="numeric" aria-describedby="payment-notice"
+                            <input type="text" id="card-number" inputmode="numeric" aria-describedby="payment-notice card-number-error"
                                 placeholder="1234 5678 9012 3456"
                                 maxlength="19"
                                 required>
+                            <span class="payment-error" id="card-number-error"></span>
                         </div>
 
                     </div>
@@ -95,19 +97,21 @@
                         <!-- Expiry Date -->
                         <div class="payment-field">
                             <label for="expiry">Expiry Date (MM/YY)</label>
-                            <input type="text" id="expiry" inputmode="numeric" aria-describedby="payment-notice"
+                            <input type="text" id="expiry" inputmode="numeric" aria-describedby="payment-notice expiry-error"
                                 placeholder="MM/YY"
                                 maxlength="5"
                                 required>
+                            <span class="payment-error" id="expiry-error"></span>
                         </div>
 
                         <!-- CVV -->
                         <div class="payment-field">
                             <label for="cvv">CVV</label>
-                            <input type="text" id="cvv" inputmode="numeric" aria-describedby="payment-notice"
+                            <input type="text" id="cvv" inputmode="numeric" aria-describedby="payment-notice cvv-error"
                                 placeholder="123"
                                 maxlength="3"
                                 required>
+                            <span class="payment-error" id="cvv-error"></span>
                         </div>
 
                     </div>

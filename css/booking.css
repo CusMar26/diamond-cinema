@@ -276,13 +276,9 @@ main {
 
 /* Seat hover */
 
-.seat:hover:not(:disabled) {
-    background-color: rgb(155, 155, 155);
+.seat:hover:not(:disabled):not(.selected) {
+    background-color: #40558f;
 }
-/* changes the background color of a .seat 
-element to medium gray when 
-hovered over, but only if the 
-seat is not disabled.*/
 
 /* Selected seat */
 
@@ -449,6 +445,7 @@ seat is not disabled.*/
 
 /* Shared seat appearance */
 .seat {
+    position: relative;
     width: 40px;
     height: 40px;
     border: none;
@@ -465,13 +462,47 @@ seat is not disabled.*/
 
 /* Premium seats: rows E and F */
 .seat.premium {
-    background-color: #6478B6;
+    background-color: #5b6da5;
 }
 
 /* Selected seats (Stage 4.2) */
 .seat.selected {
     background-color: #EABF4A;
     color: #020C45;
+}
+
+.seat.selected::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 4px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.seat:focus-visible {
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 6px #000569;
+}
+
+.booking-error {
+    color: #b00020;
+}
+
+.booking-error:empty {
+    display: none;
+}
+
+.booking-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* Unavailable seats (Stage 4.3) */

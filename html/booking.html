@@ -79,6 +79,7 @@
 
                     </div>
 
+                    <p class="booking-error" id="screening-error"></p>
                 </fieldset>
             </form>
 
@@ -86,7 +87,8 @@
 
         <section class="seat-selection">
 
-            <h2>Select Your Seats</h2>
+            <h2 id="seat-selection-heading" tabindex="-1" aria-describedby="seat-selection-error">Select Your Seats</h2>
+            <p class="booking-error" id="seat-selection-error"></p>
 
             <div class="cinema-screen">
                 SCREEN
@@ -156,6 +158,8 @@
                 </h3>
 
             </div>
+
+            <p id="booking-status" class="booking-status" aria-live="polite" aria-atomic="true"></p>
 
             <button type="button" id="proceed-payment">Proceed to Payment/Checkout</button>
 

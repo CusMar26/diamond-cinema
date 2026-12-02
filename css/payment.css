@@ -196,6 +196,16 @@ body {
     align-items: center;
 }
 
+.payment-error {
+    grid-column: 1 / -1;
+    color: #b00020;
+    margin: 4px 0 0;
+}
+
+.payment-error:empty {
+    display: none;
+}
+
 input{
     padding: 8px;
 }
@@ -251,7 +261,7 @@ input{
 }
 
 #booking-reference {
-    color: #E8BD54;
+    color: #755700;
     font-weight: bold;
 }
 

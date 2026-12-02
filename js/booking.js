@@ -293,6 +293,9 @@ const regularCountDisplay = document.getElementById("regular-count");
 const premiumCountDisplay = document.getElementById("premium-count");
 
 const totalPriceDisplay = document.getElementById("total-price");
+const bookingStatus = document.getElementById("booking-status");
+const seatSelectionHeading = document.getElementById("seat-selection-heading");
+const seatSelectionError = document.getElementById("seat-selection-error");
 
 
 
@@ -344,6 +347,10 @@ function updateBookingSummary() {
     // Updates the total price.
     totalPriceDisplay.textContent = totalPrice;
 
+    const seatCount = selectedSeats.length;
+    const seatLabel = seatCount === 1 ? "seat" : "seats";
+    bookingStatus.textContent = `${seatCount} ${seatLabel} selected. Total: ${totalPrice} QAR.`;
+
 }
 
 /*================================================*/
@@ -392,11 +399,10 @@ seatRows.forEach(function(row) { //outer loop
         seat.dataset.seatId = seatId;
 
         // Rows E and F are premium seats at the back.
-        if (row === "E" || row === "F") {
-            seat.classList.add("premium");
-        } else {
-            seat.classList.add("regular");
-        }
+        const isPremium = row === "E" || row === "F";
+        seat.classList.add(isPremium ? "premium" : "regular");
+        seat.setAttribute("aria-label", `Seat ${seatId}, ${isPremium ? "Premium, 65" : "Regular, 45"} QAR`);
+        seat.setAttribute("aria-pressed", "false");
 
 
         // Customer Seat Selection Detection //
@@ -427,6 +433,11 @@ seatRows.forEach(function(row) { //outer loop
                 seat.classList.add("selected");
             }
 
+            const isSelected = selectedSeats.includes(clickedSeat);
+            seat.setAttribute("aria-pressed", String(isSelected));
+            if (isSelected) {
+                seatSelectionError.textContent = "";
+            }
             updateBookingSummary();
 
             // Displays the current selection for testing.
@@ -457,7 +468,36 @@ const proceedPaymentButton =
 const screeningForm =
     document.getElementById("screening-form");
 
+const screeningError = document.getElementById("screening-error");
+let invalidScreeningField = null;
+
+function clearScreeningError() {
+    if (invalidScreeningField) {
+        invalidScreeningField.removeAttribute("aria-invalid");
+        invalidScreeningField.removeAttribute("aria-describedby");
+        invalidScreeningField = null;
+    }
+    screeningError.textContent = "";
+}
+
+function showScreeningError(field, message) {
+    invalidScreeningField = field;
+    screeningError.textContent = message;
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", screeningError.id);
+    field.focus();
+}
+
+screeningForm.addEventListener("change", function(event) {
+    if (event.target === invalidScreeningField ||
+        (event.target === movieDate && invalidScreeningField === timeSelect)) {
+        clearScreeningError();
+    }
+});
+
 function validateBooking() {
+    clearScreeningError();
+    seatSelectionError.textContent = "";
 
     // Checks whether a valid movie was selected.
     if (!selectedMovie) {
@@ -476,13 +516,15 @@ function validateBooking() {
     movieDate.min = `${year}-${month}-${day}`;
 
     // Checks required form fields.
-    if (!screeningForm.reportValidity()) {
+    const invalidField = screeningForm.querySelector("input:invalid, select:invalid");
+    if (invalidField) {
+        showScreeningError(invalidField, invalidField.validationMessage);
         return false;
     }
 
     // Checks that the showtime belongs to the movie.
     if (!selectedShowtimes.includes(timeSelect.value)) {
-        alert("Please select a valid showtime.");
+        showScreeningError(timeSelect, "Please select a valid showtime.");
         return false;
     }
 
@@ -496,13 +538,14 @@ function validateBooking() {
         Number.isNaN(screeningDateTime.getTime()) ||
         screeningDateTime <= now
     ) {
-        alert("Please select a future screening time.");
+        showScreeningError(timeSelect, "Please select a future screening time.");
         return false;
     }
 
     // Checks whether the customer selected any seats.
     if (selectedSeats.length === 0) {
-        alert("Please select at least one seat.");
+        seatSelectionError.textContent = "Please select at least one seat.";
+        seatSelectionHeading.focus();
         return false;
     }
 
