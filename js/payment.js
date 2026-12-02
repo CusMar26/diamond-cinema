@@ -423,6 +423,7 @@ paymentForm.addEventListener("submit", function(event) {
 
     // Displays the confirmation.
     showConfirmation(reference, paymentMethod.value);
+    document.getElementById("confirmation-heading").focus();
 
     console.log("Demo booking confirmed:", reference);
 

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movie Preview</title>
+    <link rel="stylesheet" href="../css/accessibility.css">
     <link rel="stylesheet" href="../css/preview.css">
     <script src="../js/preview.js" defer></script> <!--defer ensures html is loaded because JavaScript runs-->
 </head>
@@ -14,7 +15,7 @@
     <header class="site-header"> <!--Flex-->
         <div class="header-container">
             <a href="index.html">
-                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+                <img src="../images/LOGO.png" alt="Diamond Cinema home" id="home_logo">
             </a>
 
             <nav class="main-navigation">
@@ -30,7 +31,7 @@
 
     <a href="../html/product.html" id="return-button">Return to Movies ↩</a>
 
-    <section class="main-preview">
+    <main class="main-preview">
 
         <h1>Take a look at your movie before booking!</h1>
 
@@ -38,13 +39,13 @@
 
             <h2 id="movie-title"></h2>
 
-            <h3>
-                <em id="movie-director"></em> <!--emphasis-->
-            </h3>
+            <p class="movie-director">
+                <em id="movie-director"></em>
+            </p>
 
-            <h4>
-                <em id="movie-actors"></em> <!--Empty on purpose-->
-            </h4>
+            <p class="movie-actors">
+                <em id="movie-actors"></em>
+            </p>
 
             <div class="trailer">
                 <iframe
@@ -67,7 +68,7 @@
             </a>
         </div>
 
-    </section>
+    </main>
 
 
     <footer class="site-footer">

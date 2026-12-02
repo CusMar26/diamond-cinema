@@ -92,23 +92,30 @@ body {
 
 .seat-price-type-header {
 
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
         width: 600px;
         height: 150px;
-        gap: 200px;
+        margin: 0;
+        column-gap: 200px;
         justify-content: center;
-        align-items: center;
+        align-content: center;
 
         white-space: nowrap;
         background-color: #00167A;
         border-radius: 20px;
     }
 
-.seat-price-type-header
-
-.h2-seats{
+.seat-price-type-header dt,
+.seat-price-type-header dd {
+    margin: 0;
     font-size: 30px;
     font-weight: bold;
+}
+
+.seat-price-type-header dt:first-of-type,
+.seat-price-type-header dd:first-of-type {
+    margin-bottom: 0.83em;
 }
 
 .first-top-product { /*for the text*/
@@ -388,11 +395,12 @@ allows organization of movie name and rating*/
     .seat-price-type-header {
         width: min(100%, 600px);
         height: auto;
-        gap: clamp(12px, 5vw, 48px);
+        column-gap: clamp(12px, 5vw, 48px);
         padding: 12px;
     }
 
-    .seat-price-type-header .h2-seats {
+    .seat-price-type-header dt,
+    .seat-price-type-header dd {
         font-size: clamp(1rem, 4.5vw, 1.875rem);
     }
 }

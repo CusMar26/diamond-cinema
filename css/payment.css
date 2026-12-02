@@ -299,6 +299,12 @@ input{
     color: rgb(0, 5, 105);
 }
 
+/* Keep the receipt title at its original print and screen size. */
+#receipt .receipt-title {
+    font-size: 2em;
+    margin-block: 0.67em;
+}
+
 #receipt h3 {
     color: rgb(0, 5, 105);
 }

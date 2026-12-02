@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Section</title>
+    <title>Demo Payment | Diamond Cinema</title>
+    <link rel="stylesheet" href="../css/accessibility.css">
     <link rel="stylesheet" href="/css/payment.css">
     <script src="../js/payment.js" defer></script>
 </head>
@@ -12,7 +13,7 @@
     <header class="site-header"> <!--Flex-->
         <div class="header-container">
             <a href="index.html">
-                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+                <img src="../images/LOGO.png" alt="Diamond Cinema home" id="home_logo">
             </a>
 
             <nav class="main-navigation">
@@ -31,7 +32,7 @@
     
     <main class="payment-container">
 
-        <h1>Complete Your Booking</h2>
+        <h1>Complete Your Booking</h1>
 
         <div class="payment-layout">
 
@@ -41,7 +42,7 @@
                 <h2>Payment Details</h2>
 
                     
-                <form id="payment-form">
+                <form id="payment-form" autocomplete="off" aria-describedby="payment-notice">
 
                     <!-- Payment Method -->
                     <fieldset class="payment-methods">
@@ -72,7 +73,7 @@
                         <!-- Cardholder Name -->
                         <div class="payment-field">
                             <label for="card-name">Cardholder Name</label>
-                            <input type="text" id="card-name"
+                            <input type="text" id="card-name" aria-describedby="payment-notice"
                                 placeholder="CARDHOLDER NAME"
                                 required>
                         </div>
@@ -80,7 +81,7 @@
                         <!-- Card Number -->
                         <div class="payment-field">
                             <label for="card-number">Card Number</label>
-                            <input type="text" id="card-number"
+                            <input type="text" id="card-number" inputmode="numeric" aria-describedby="payment-notice"
                                 placeholder="1234 5678 9012 3456"
                                 maxlength="19"
                                 required>
@@ -93,8 +94,8 @@
 
                         <!-- Expiry Date -->
                         <div class="payment-field">
-                            <label for="expiry">Expiry Date</label>
-                            <input type="text" id="expiry"
+                            <label for="expiry">Expiry Date (MM/YY)</label>
+                            <input type="text" id="expiry" inputmode="numeric" aria-describedby="payment-notice"
                                 placeholder="MM/YY"
                                 maxlength="5"
                                 required>
@@ -103,7 +104,7 @@
                         <!-- CVV -->
                         <div class="payment-field">
                             <label for="cvv">CVV</label>
-                            <input type="text" id="cvv"
+                            <input type="text" id="cvv" inputmode="numeric" aria-describedby="payment-notice"
                                 placeholder="123"
                                 maxlength="3"
                                 required>
@@ -111,7 +112,7 @@
 
                     </div>
 
-                    <p class="payment-notice">
+                    <p class="payment-notice" id="payment-notice">
                         (Demo only. Do not enter real payment card information.)
                     </p>
 
@@ -152,13 +153,13 @@
 
             
 
-            <h2>Booking Confirmed!</h2>
+            <h2 id="confirmation-heading" tabindex="-1">Booking Confirmed!</h2>
             <p>Your demo payment was successful.</p>
 
             <!-- Receipt Information -->
             <div id="receipt">
 
-                <h1>Official Booking Receipt</h1>
+                <h3 class="receipt-title">Official Booking Receipt</h3>
 
                 <p>
                     Booking Reference:

@@ -148,9 +148,14 @@ form{
     margin-bottom: 30px;
 }
 
-h1{
+h1,
+#backup-information-heading {
     text-align: center;
     font-size: 30px;
+}
+
+#backup-information-heading {
+    margin-block: 0.67em;
 }
 
 #submit-button{

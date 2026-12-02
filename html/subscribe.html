@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
     <title>Subscribe Diamond Cinema</title>
+    <link rel="stylesheet" href="../css/accessibility.css">
     <link rel="stylesheet" href="/css/subscribe.css">
     <script src="/js/validation.js" defer></script>
 </head>
@@ -22,7 +23,7 @@ Project Web Technologies-l10
     <header class="site-header"> <!--Flex-->
         <div class="header-container">
             <a href="index.html">
-                <img src="../images/LOGO.png" alt="Diamond Cinema Logo" id="home_logo">
+                <img src="../images/LOGO.png" alt="Diamond Cinema home" id="home_logo">
             </a>
 
             <nav class="main-navigation">
@@ -36,16 +37,15 @@ Project Web Technologies-l10
         </div>
     </header>
 
-
-
-    <form id="subscription-form" novalidate>
+    <main>
+    <form id="subscription-form" autocomplete="off" novalidate>
 
         <p class="demo-notice">This is a demonstration form for a university portfolio project.
             Please use fictional information. No account will be created.</p>
         <noscript><p class="demo-notice">Enable JavaScript to try the demo.</p></noscript>
 
-        <fieldset class="user-information">
-            <h1>Account Details</h1>
+        <fieldset class="user-information" aria-labelledby="account-details-heading">
+            <h1 id="account-details-heading">Account Details</h1>
             <p>All account fields are required except the newsletter checkbox.</p>
 
             <div>
@@ -119,8 +119,8 @@ Project Web Technologies-l10
 
 
 
-        <fieldset class="backup-information">
-            <h1>Backup Information</h1>
+        <fieldset class="backup-information" aria-labelledby="backup-information-heading">
+            <h2 id="backup-information-heading">Backup Information</h2>
 
             <div>
                 <label for="b-email">Backup Email Address (Optional):</label>
@@ -131,7 +131,7 @@ Project Web Technologies-l10
 
             <div>
                 <label for="b-phone">Backup Phone Number (Optional):</label>
-                <input type="text" id="b-phone" aria-describedby="error_b-phone" value="+974" onblur="b_phoneValidate()">
+                <input type="tel" id="b-phone" aria-describedby="error_b-phone" value="+974" onblur="b_phoneValidate()">
                 <span id="error_b-phone"></span>
             </div>
 
@@ -146,9 +146,7 @@ Project Web Technologies-l10
 
     </form>
 
-
-</body>
-
+    </main>
 
 <footer class="site-footer">
 
@@ -177,5 +175,7 @@ Project Web Technologies-l10
     </div>
 
 </footer>
+
+</body>
 
 </html>

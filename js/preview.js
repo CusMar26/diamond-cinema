@@ -166,8 +166,9 @@ if (selectedMovie) {
     if (selectedMovie.trailer) {
 
         // Loads the selected movie's YouTube trailer into the iframe.
-        document.getElementById("movie-trailer").src =
-            selectedMovie.trailer;
+        const trailer = document.getElementById("movie-trailer");
+        trailer.title = selectedMovie.title + " trailer";
+        trailer.src = selectedMovie.trailer;
 
     } else {
 
