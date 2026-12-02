@@ -8,8 +8,6 @@ const params = new URLSearchParams(window.location.search);
 // Example: preview.html?movie=pacific-rim
 const movieId = params.get("movie");
 
-// Displays the selected movie ID in the console for debugging.
-console.log(movieId);
 
 
 /* stores movie details */
@@ -135,10 +133,7 @@ const movies = {
 
 // Retrieves the movie object matching the ID from the URL.
 // Example: movies["pacific-rim"] returns Pacific Rim's information.
-const selectedMovie = movies[movieId];
-
-// Displays the retrieved movie information for debugging.
-console.log(selectedMovie);
+const selectedMovie = Object.hasOwn(movies, movieId) ? movies[movieId] : null;
 
 
 /* display movie information */
@@ -161,6 +156,7 @@ if (selectedMovie) {
     // Directs the user to booking.html for the selected movie.
     document.getElementById("link-booking-button").href =
         "booking.html?movie=" + encodeURIComponent(movieId);
+    document.getElementById("continue-booking-button").hidden = false;
 
     // Checks whether a trailer URL is available for the movie.
     if (selectedMovie.trailer) {
@@ -169,19 +165,12 @@ if (selectedMovie) {
         const trailer = document.getElementById("movie-trailer");
         trailer.title = selectedMovie.title + " trailer";
         trailer.src = selectedMovie.trailer;
-
-    } else {
-
-        // Hides the iframe if the movie has no trailer URL.
-        document.getElementById("movie-trailer").hidden = true;
+        trailer.hidden = false;
     }
 
 } else {
 
     // Displays an error message if the movie ID does not exist.
     document.getElementById("movie-title").textContent =
-        "Movie not found";
-
-    // Hides the trailer when no matching movie is found.
-    document.getElementById("movie-trailer").hidden = true;
+        "Movie not found. Return to Movies to choose a film.";
 }

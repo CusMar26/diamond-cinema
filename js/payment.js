@@ -1,17 +1,22 @@
 
 /* 1) Retrieve Booking Information */
 
-const storedBooking = sessionStorage.getItem("bookingData");
-
 let bookingData = null;
+let bookingStorageUnavailable = false;
+let storedBooking;
 
-// Converts the stored JSON string into a JavaScript object.
 try {
-    if (storedBooking) {
+    storedBooking = sessionStorage.getItem("bookingData");
+} catch {
+    bookingStorageUnavailable = true;
+}
+
+if (storedBooking) {
+    try {
         bookingData = JSON.parse(storedBooking);
+    } catch {
+        // The missing-booking message also covers unreadable saved data.
     }
-} catch (error) {
-    console.log("Unable to read booking information:", error);
 }
 
 
@@ -73,29 +78,42 @@ function displayBookingSummary() {
 
 /* 4) Check Booking Before Displaying */
 
-const validBooking =
-    bookingData &&
-    typeof bookingData.movieTitle === "string" &&
-    typeof bookingData.movieId === "string" &&
-    typeof bookingData.branch === "string" &&
-    typeof bookingData.date === "string" &&
-    typeof bookingData.time === "string" &&
-    Array.isArray(bookingData.seats) &&
-    bookingData.seats.length > 0 &&
-    typeof bookingData.totalPrice === "number";
+function isValidBooking(booking) {
+    if (!booking ||
+        typeof booking.movieId !== "string" || !booking.movieId.trim() ||
+        typeof booking.movieTitle !== "string" || !booking.movieTitle.trim() ||
+        typeof booking.branch !== "string" || !booking.branch.trim() ||
+        typeof booking.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(booking.date) ||
+        new Date(booking.date).toJSON()?.slice(0, 10) !== booking.date ||
+        typeof booking.time !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(booking.time) ||
+        !Array.isArray(booking.seats) || booking.seats.length === 0 ||
+        !booking.seats.every(seat => typeof seat === "string" && /^[A-F][1-8]$/.test(seat)) ||
+        new Set(booking.seats).size !== booking.seats.length ||
+        !Number.isFinite(booking.totalPrice) || booking.totalPrice <= 0) {
+        return false;
+    }
 
-if (!validBooking) {
-
-    alert("No valid booking found. Please book a movie first.");
-
-    window.location.href = "index.html";
-
-} else {
-
-    displayBookingSummary();
-
+    const premiumCount = booking.seats.filter(seat => /^[EF]/.test(seat)).length;
+    return booking.premiumCount === premiumCount &&
+        booking.regularCount === booking.seats.length - premiumCount;
 }
 
+const validBooking = isValidBooking(bookingData);
+const returnButton = document.getElementById("return-button");
+
+if (validBooking) {
+    displayBookingSummary();
+    returnButton.href = "booking.html?movie=" + encodeURIComponent(bookingData.movieId);
+} else {
+    const recovery = document.getElementById("payment-recovery");
+    recovery.textContent = bookingStorageUnavailable
+        ? "Browser storage is unavailable. Enable it for this tab, then return to Movies to start a booking."
+        : "No valid booking was found in this tab. Return to Movies to select a screening and seats.";
+    recovery.hidden = false;
+    document.querySelector(".payment-layout").hidden = true;
+    returnButton.href = "product.html";
+    returnButton.textContent = "Return to Movies ↩";
+}
 
 
 /* 5) Payment Form Elements */
@@ -410,15 +428,12 @@ paymentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    if (paymentConfirmed) {
+    if (paymentConfirmed || !validBooking) {
         return;
     }
 
-    // Checks the saved booking information.
-    if (!validBooking) {
-        alert("No valid booking found.");
-        return;
-    }
+    const storageError = document.getElementById("payment-storage-error");
+    storageError.textContent = "";
 
     // Validates the demo payment details.
     if (!validatePayment()) {
@@ -439,17 +454,17 @@ paymentForm.addEventListener("submit", function(event) {
         method: paymentMethod.value
     };
 
-    // Saves the confirmation.
-    sessionStorage.setItem(
-        "confirmedBooking",
-        JSON.stringify(confirmationData)
-    );
+    try {
+        sessionStorage.setItem("confirmedBooking", JSON.stringify(confirmationData));
+    } catch {
+        storageError.textContent =
+            "Your confirmation could not be saved. Check that this tab allows browser storage and try again.";
+        return;
+    }
 
     // Displays the confirmation.
     showConfirmation(reference, paymentMethod.value);
     document.getElementById("confirmation-heading").focus();
-
-    console.log("Demo booking confirmed:", reference);
 
 });
 
@@ -459,36 +474,25 @@ paymentForm.addEventListener("submit", function(event) {
 
 /* 10) Restore Previous Confirmation */
 
-const storedConfirmation =
-    sessionStorage.getItem("confirmedBooking");
-
-if (validBooking && storedConfirmation) {
+if (validBooking) {
+    let confirmationData;
 
     try {
-
-        const confirmationData =
-            JSON.parse(storedConfirmation);
-
-        if (
-            typeof confirmationData.reference === "string" &&
-            typeof confirmationData.method === "string"
-        ) {
-
-            showConfirmation(
-                confirmationData.reference,
-                confirmationData.method
-            );
-
+        const storedConfirmation = sessionStorage.getItem("confirmedBooking");
+        if (storedConfirmation) {
+            confirmationData = JSON.parse(storedConfirmation);
         }
-
-    } catch (error) {
-
-        console.log("Unable to restore confirmation:", error);
-
+    } catch {
+        // A missing or unreadable confirmation leaves the payment form available.
     }
 
+    if (confirmationData &&
+        typeof confirmationData.reference === "string" &&
+        /^DC-\d{6}$/.test(confirmationData.reference) &&
+        ["visa", "mastercard", "amex"].includes(confirmationData.method)) {
+        showConfirmation(confirmationData.reference, confirmationData.method);
+    }
 }
-
 
 
 /* 11) Download Booking Receipt  */
@@ -504,19 +508,3 @@ downloadReceipt.addEventListener("click", function() {
     window.print(); //opens windows printing interface
 
 });
-
-
-
-/* ===== return fix =====*/
-
-/* Return to Booking */ 
-
-const returnButton = document.getElementById("return-button");
-
-if (validBooking && returnButton) {
-
-    returnButton.href =
-        "booking.html?movie=" + encodeURIComponent(bookingData.movieId);
-
-}
-

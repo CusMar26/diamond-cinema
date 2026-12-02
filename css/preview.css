@@ -152,6 +152,11 @@ body {
     border: none;
 }
 
+#continue-booking-button[hidden],
+#movie-trailer[hidden] {
+    display: none;
+}
+
 #return-button {
     color: white;
     height: 50px;

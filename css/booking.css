@@ -157,6 +157,10 @@ main {
 
 /* Screening form */
 
+#booking-movie-poster[hidden] {
+    display: none;
+}
+
 .movie-booking-details form {
     width: 100%;
 }

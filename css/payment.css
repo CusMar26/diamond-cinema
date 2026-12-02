@@ -269,7 +269,8 @@ input{
 
 /* Hidden Elements */
 
-[hidden] {
+[hidden],
+.payment-layout[hidden] {
     display: none;
 }
 

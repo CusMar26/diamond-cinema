@@ -10,8 +10,6 @@ const params = new URLSearchParams(window.location.search);
 // Example: booking.html?movie=pacific-rim
 const movieId = params.get("movie"); // we can access movie as again,
 
-// Displays the movie identifier in the console for debugging.
-console.log("Selected Movie ID:", movieId);
 
 
 /* 2) Store movie information */
@@ -96,12 +94,7 @@ const movies = {
 
 /* 3) Display selected movie */
 
-const selectedMovie = movies[movieId];
-
-
-/*debug*/
-console.log("Selected movie:", selectedMovie);
-console.log("Movie ID:", movieId);
+const selectedMovie = Object.hasOwn(movies, movieId) ? movies[movieId] : null;
 
 if (selectedMovie) {
 
@@ -113,6 +106,7 @@ if (selectedMovie) {
 
     document.getElementById("booking-movie-poster").alt =
         selectedMovie.title + " Poster";
+    document.getElementById("booking-movie-poster").hidden = false;
 
     document.getElementById("summary-movie").textContent =
         selectedMovie.title; /*places movie title*/
@@ -121,8 +115,6 @@ if (selectedMovie) {
 
     document.getElementById("booking-movie-title").textContent =
         "Movie not found";
-
-    document.getElementById("booking-movie-poster").hidden = true;
 
     document.getElementById("proceed-payment").disabled = true;
 }
@@ -159,7 +151,7 @@ const showtimes = {
 const timeSelect = document.getElementById("time");
 
 // Retrieves the screening times for the selected movie. Else, empty array used
-const selectedShowtimes = showtimes[movieId] || [];
+const selectedShowtimes = selectedMovie && Object.hasOwn(showtimes, movieId) ? showtimes[movieId] : [];
 
 /* Function that converts 24-hour time into 12-hour AM/PM format */
 
@@ -440,9 +432,6 @@ seatRows.forEach(function(row) { //outer loop
             }
             updateBookingSummary();
 
-            // Displays the current selection for testing.
-            console.log("Selected Seats:", selectedSeats);
-
             });
 
 
@@ -614,42 +603,25 @@ function createBookingData() {
 
 proceedPaymentButton.addEventListener("click", function() {
 
-    // Step 1: Validate booking.
+    const storageError = document.getElementById("booking-storage-error");
+    storageError.textContent = "";
+
     if (!validateBooking()) {
         return;
     }
 
-    // Debugging: Displays the seats before saving.
-    console.log("Seats before saving:", selectedSeats);
-
-    // Step 2: Collect booking information.
     const bookingData = createBookingData();
 
-    // Step 3: Store booking information.
-    sessionStorage.setItem(
-        "bookingData",
-        JSON.stringify(bookingData)
-    );
+    try {
+        // Clear the previous receipt before replacing its associated booking.
+        sessionStorage.removeItem("confirmedBooking");
+        sessionStorage.setItem("bookingData", JSON.stringify(bookingData));
+    } catch {
+        storageError.textContent =
+            "Your booking could not be saved. Check that this tab allows browser storage and try again.";
+        return;
+    }
 
-    // Clears confirmation from the previous booking. -- So no reference id will be repeated
-    sessionStorage.removeItem("confirmedBooking");
-
-    // Debugging: Displays the object before serialization.
-    console.log("Booking saved:", bookingData);
-
-    // Debugging: Retrieves the actual stored object.
-    console.log(
-        "Stored Booking:",
-        JSON.parse(sessionStorage.getItem("bookingData"))
-    );
-
-    // Step 4: Navigate to payment page.
     window.location.href = "payment.html";
 
-
-    // use this instead of <a> because we are performing validation, 
-    // and creating a booking object, and saving before navigating.
-
 });
-
-
