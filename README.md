@@ -3,7 +3,7 @@
 Diamond Cinema is a cinema-themed website developed as part of my university coursework. This project serves as a hands-on learning experience where I apply
 fundamental web development concepts using **HTML, CSS, and JavaScript**.
 
-The website is built manually, with an emphasis on understanding how each component works rather than relying on pre-built templates or website builders.
+The website is built with an emphasis on understanding how each component works rather than relying on pre-built templates or website builders. Moreover, after coursework submission, the website was improved upon creating a clearer, less redundant code, design styles, and format.
 
 This project focuses mainly on the frontend particularly UI/UX and validations through JavaScript.
 
@@ -34,9 +34,7 @@ I first created a draft of the website in Canva. From there, I visualized the la
 Creating a concrete plan before creating anything.
 
 Throughout the development process, I encountered several challenges, including aligning elements properly, resolving conflicting CSS styles, and
-understanding how to use certain CSS properties, such as box-shadow, iframe, and more. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini
-as learning resources. These tools helped me understand unfamiliar concepts, explore different approaches, and learn how to apply CSS properties
-effectively while maintaining a hands-on approach to developing the website.
+understanding how to use certain CSS properties, such as box-shadow, iframe, and more. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini as learning resources. These tools helped me understand unfamiliar concepts, explore different approaches, and learn how to apply CSS properties effectively while maintaining a hands-on approach to developing the website.
 
 ## Features:
 
