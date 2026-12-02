@@ -62,7 +62,8 @@ body {
     align-items: center;
     
     width: 100%;
-    width: 1400px;
+    max-width: 1424px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding-left: 24px;
 
@@ -114,7 +115,8 @@ body {
 
 .first-top {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1174px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding-left: 24px;
 }
@@ -216,7 +218,8 @@ body {
 
 .second-title, .TopPoster {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1228px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding-left: 14px;
     padding-right: 14px;

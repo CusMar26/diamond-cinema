@@ -62,7 +62,8 @@ body {
     align-items: center;
     
     width: 100%;
-    width: 1400px;
+    max-width: 1424px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding-left: 24px;
 
@@ -525,12 +526,6 @@ main {
 
 /* Compact navigation and footer */
 
-@media (max-width: 480px) {
-    .seat-row {
-        grid-template-columns: 25px repeat(8, 40px);
-    }
-}
-
 @media (max-width: 700px) {
     .header-container {
         grid-template-columns: minmax(0, 1fr);
@@ -652,7 +647,7 @@ main {
 
     .seat-row {
         display: grid;
-        grid-template-columns: repeat(8, 40px);
+        grid-template-columns: 25px repeat(8, 40px);
         gap: 4px;
         justify-content: start;
         margin-inline: auto;
@@ -663,7 +658,7 @@ main {
     }
 
     .cinema-screen {
-        width: min(100%, 348px);
+        width: min(100%, 377px);
         margin-bottom: 24px;
     }
 }
@@ -686,6 +681,6 @@ main {
     }
 
     .cinema-screen {
-        max-width: 334px;
+        max-width: 361px;
     }
 }
