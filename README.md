@@ -68,6 +68,6 @@ Booking and confirmation use session storage in the current tab. Trailers requir
 
 ## Disclaimer
 
-Diamond Cinema is an educational project created for university coursework. It is not affiliated with any existing cinema company or commercial cinema service. Movie previews are embedded from YouTube and belong to their respective rights holders. Bookings and payments are demonstrations only; no real tickets are issued or payments processed.
+Diamond Cinema is a noncommercial academic portfolio project developed for university coursework. It is unaffiliated with cinemas, film studios, and distributors. Third-party posters and background images belong to their respective rights holders. Film titles and associated trademarks belong to their respective owners. Trailer videos remain hosted on YouTube. The booking and checkout are simulations. Diamond Cinema sells no tickets and processes no real payments.
 
-Media source references are recorded in [Citations.docx](Citations.docx).
+Media source references are recorded in [Citations.docx](Citations.docx). Some image permissions remain unverified. Attribution does not establish permission to reproduce or distribute an asset.
