@@ -36,11 +36,31 @@ Creating a concrete plan before creating anything.
 Throughout the development process, I encountered several challenges, including aligning elements properly, resolving conflicting CSS styles, and
 understanding how to use certain CSS properties, such as box-shadow, iframe, and more. To overcome these challenges, I utilized AI tools such as ChatGPT and Google Gemini as learning resources. These tools helped me understand unfamiliar concepts, explore different approaches, and learn how to apply CSS properties effectively while maintaining a hands-on approach to developing the website.
 
-## Features:
+## Features
 
 - Playable movie trailers embedded from YouTube.
 - Working seat booking page.
-- Printable PDF file of selected movie summary generated after submission of payment details.
+- A printable booking receipt after simulated payment. Choose **Save as PDF** in the browser or system print dialog if available.
+- A frontend-only subscription demo that validates fictional information locally.
+
+## Run Locally
+
+From the repository root, start a static server. For example, with Python 3:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [Diamond Cinema](http://127.0.0.1:8000/html/index.html). Serve the repository root so that the HTML pages can reach the CSS, JavaScript, and images in their sibling folders.
+
+## Demo Walkthrough
+
+1. Open **Movies**, choose a film, and continue from Preview to Booking.
+2. Choose a branch and a future screening. Select seats **A1** and **E1** to see a total of **110 QAR**.
+3. Choose Visa and use fictional payment details such as `TEST CUSTOMER`, `4111 1111 1111 1111`, expiry `12/99`, and CVV `123`.
+4. Confirm the demo payment, then use **Download Receipt (PDF)** to open the print dialog. Reload Payment in the same tab to see the saved confirmation.
+
+Booking and confirmation use session storage in the current tab. Trailers require internet access and an available YouTube embed. Subscription does not create accounts or submit information to a server. Use fictional details in both demos.
 
 ## Project Status
 
@@ -50,5 +70,4 @@ understanding how to use certain CSS properties, such as box-shadow, iframe, and
 
 Diamond Cinema is an educational project created for university coursework. It is not affiliated with any existing cinema company or commercial cinema service. Movie previews are embedded from YouTube and belong to their respective rights holders. Bookings and payments are demonstrations only; no real tickets are issued or payments processed.
 
-
-
+Media source references are recorded in [Citations.docx](Citations.docx).
