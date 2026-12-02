@@ -19,7 +19,7 @@ console.log("Selected Movie ID:", movieId);
 const movies = {
     "pacific-rim": {
         title: "Pacific Rim",
-        poster: "../images/pacific rim.jpg"
+        poster: "../images/pacific-rim-optimized.jpg"
     },
 
     "interstellar": {
@@ -34,12 +34,12 @@ const movies = {
 
     "home-alone": {
         title: "Home Alone",
-        poster: "../images/home-alone.jpg"
+        poster: "../images/home-alone-optimized.jpg"
     },
 
     "turbo": {
         title: "Turbo",
-        poster: "../images/turbo.jpg"
+        poster: "../images/turbo-optimized.jpg"
     },
 
     "hows-of-us": {

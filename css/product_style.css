@@ -199,7 +199,7 @@ body {
 }
 
 .stars{
-    color: goldenrod;
+    color: #856000;
 }
 
 
@@ -223,6 +223,8 @@ body {
 .poster-image {
     display: block;
     width: 80%;
+    height: auto;
+    object-fit: contain;
     margin: auto;
     padding: 20px 0 10px 0; /*top, right, bottom, left*/
     max-height: 270px;
@@ -423,11 +425,6 @@ allows organization of movie name and rating*/
         grid-template-rows: auto auto auto;
         padding-bottom: 16px;
         box-shadow: none;
-    }
-
-    .poster-image {
-        height: auto;
-        object-fit: contain;
     }
 
     .poster-details {

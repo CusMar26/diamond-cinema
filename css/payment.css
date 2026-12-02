@@ -167,14 +167,14 @@ body {
 }
 
 .payment-option:has(input:checked) { /* highlights user selected border */
-    border-color: #E8BD54;
+    border-color: #856000;
     
 }
 
 #payment-form .payment-option input[type="radio"] {
     width: auto;
     margin: 0;
-    accent-color: #E8BD54;
+    accent-color: #856000;
 }
 
 /* Applies the exact same 16px row gap to both stacked groups */
