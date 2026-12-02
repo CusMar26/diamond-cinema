@@ -1,4 +1,4 @@
- function mainValidation() {
+function mainValidation() {
 
     let fname = fnameValidate()
     let lname = lnameValidate()
@@ -19,18 +19,41 @@
         password && confirmPassword && email &&
         confirmEmail && phone && backupEmail && backupPhone){
 
-        mainError.innerHTML = ""
+        mainError.textContent = ""
         return true
     }
 
     else{
-        mainError.innerHTML = "<p>Ensure all details have been filled out correctly before submitting</p>"
-        mainError.style.color = "red"
+        mainError.textContent = "Ensure all details have been filled out correctly before submitting"
         return false
     }
+}
+
+const subscriptionForm = document.getElementById("subscription-form")
+const subscriptionStatus = document.getElementById("subscription-status")
+
+subscriptionForm.addEventListener("submit", function(event) {
+    event.preventDefault()
+    if (!mainValidation()) {
+        subscriptionStatus.textContent = ""
+        subscriptionForm.querySelector('[aria-invalid="true"]').focus()
+        return
     }
 
+    subscriptionStatus.textContent = "Demo subscription completed successfully. No account has been created, and your information has not been saved or submitted."
+})
 
+subscriptionForm.addEventListener("input", function() {
+    subscriptionStatus.textContent = ""
+})
+
+// Enable submission only after the handler is ready.
+document.getElementById("submit-button").disabled = false
+
+function showFieldError(input, error, message) {
+    error.textContent = message
+    input.setAttribute("aria-invalid", message ? "true" : "false")
+}
 
     /*Account Details Validations*/
 
@@ -40,25 +63,18 @@
         let error = document.getElementById("error_fname")
 
         if (name.value == "") { //checks if empty
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>First name is required.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "First name is required.")
             return false
 
         }
         //Makes sure name does not include numbers
         else if (/[0-9]/.test(name.value)) { //checks if the name contains a number by going through each element in the String
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid name.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "Please enter a valid name.")
             return false
         }
 
         else {
-            name.style.border = ""
-            error.innerHTML = ""
+            showFieldError(name, error, "")
             return true
         }
 
@@ -70,24 +86,17 @@
         let error = document.getElementById("error_lname")
 
         if (name.value == "") {
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>Last name is required.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "Last name is required.")
             return false
         }
 
         else if (/[0-9]/.test(name.value)) {
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid name.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "Please enter a valid name.")
             return false
         }
 
         else {
-            name.style.border = ""
-            error.innerHTML = ""
+            showFieldError(name, error, "")
             return true
         }
 
@@ -101,14 +110,11 @@
         let today = new Date() // Takes current date and time
 
         if (dob.value == "" || birthDate >= today) { // validates that user cannot pick a date in the future or today
-            dob.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid Date of Birth.</p>"
-            error.style.color = "red"
+            showFieldError(dob, error, "Please enter a valid Date of Birth.")
             return false
         }
         else {
-            dob.style.border = ""
-            error.innerHTML = ""
+            showFieldError(dob, error, "")
             return true
         }
     }
@@ -131,26 +137,19 @@
         } // checks whether the person has already celebrated their birthday this year. Subtracts 1 when user has not yet celebrated their birthday
 
         if (age.value == "" || Number(age.value) <= 0 || !Number.isInteger(Number(age.value))) { //".value" returns strings to javascript regardless of html type. Thus, "Number" was used to declare that user input as a number naturally.
-            age.style.border = "1px solid red"              //.isInteger verifies that entered age is valid via 18.5 is rejected with 18 is accepted
-            error.innerHTML = "<p>Age must be greater than 0.</p>"
-            error.style.color = "red"
+            showFieldError(age, error, "Age must be greater than 0.")
             return false
         }
         else if (dob.value == "" || birthDate >= today) { //checks if user has inputted DoB before age and that birthdate inputted is not in the future
-            age.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid Date of Birth first.</p>"
-            error.style.color = "red"
+            showFieldError(age, error, "Please enter a valid Date of Birth first.")
             return false
         }
         else if (Number(age.value) != calculatedAge) { // Checks if calculated age does not equal user inputted age
-            age.style.border = "1px solid red"
-            error.innerHTML = "<p>Age does not match Date of Birth.</p>"
-            error.style.color = "red"
+            showFieldError(age, error, "Age does not match Date of Birth.")
             return false
         }
         else {
-            age.style.border = ""
-            error.innerHTML = ""
+            showFieldError(age, error, "")
             return true
         }
 
@@ -162,24 +161,17 @@
         let error = document.getElementById("error_username")
 
         if (name.value == "" || !isNaN(name.value)) {
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid username.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "Please enter a valid username.")
             return false
         }
 
         else if (name.value.length < 5) {
-            name.style.border = "1px solid red"
-            error.innerHTML = "<p>Username must have atleast 5 characters.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(name, error, "Username must have atleast 5 characters.")
             return false
         }
 
         else {
-            name.style.border = ""
-            error.innerHTML = ""
+            showFieldError(name, error, "")
             return true
         }
 
@@ -190,24 +182,17 @@
         let error = document.getElementById("error_password")
 
         if (password.value == "") { //Intentionally alows password to be anything even just numbers
-            password.style.border = "1px solid red"
-            error.innerHTML = "<p>Please enter a valid password.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(password, error, "Please enter a valid password.")
             return false
         }
 
         else if (password.value.length < 8) {
-            password.style.border = "1px solid red"
-            error.innerHTML = "<p>Password must have atleast 8 characters.</p>"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(password, error, "Password must have atleast 8 characters.")
             return false
         }
 
         else {
-            password.style.border = ""
-            error.innerHTML = ""
+            showFieldError(password, error, "")
             return true
         }
     }
@@ -219,26 +204,17 @@
 
 
         if (confirm.value != password.value) {
-            error.innerHTML = "<p>Passwords do not match!</p>"
-            password.style.border = "1px solid red"
-            confirm.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(confirm, error, "Passwords do not match!")
             return false
         }
 
         else if (confirm.value == "") {
-            error.innerHTML = "<p>Cannot be empty. Enter a password first to before confirming.</p>"
-            confirm.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(confirm, error, "Cannot be empty. Enter a password first to before confirming.")
             return false
         }
 
         else {
-            error.innerHTML = ""
-            password.style.border = ""
-            confirm.style.border = ""
+            showFieldError(confirm, error, "")
             return true
         }
     }
@@ -248,17 +224,13 @@
         let email = document.getElementById("email")
         let error = document.getElementById("error_email")
 
-        if (email.value == "" || !email.value.includes('@') || !email.value.includes('.com') || email.value.length < 11) { //validates that the input has @ and .com and 
-            error.innerHTML = "<p>Please enter a valid email.</p>"
-            email.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+        if (email.validity.typeMismatch || email.value == "" || !email.value.includes('@') || !email.value.includes('.com') || email.value.length < 11) {
+            showFieldError(email, error, "Please enter a valid email.")
             return false
         }
 
         else {
-            error.innerHTML = ""
-            email.style.border = ""
+            showFieldError(email, error, "")
             return true
         }
     }
@@ -270,26 +242,17 @@
 
 
         if (confirm.value != email.value) {
-            error.innerHTML = "<p>Emails do not match!</p>"
-            email.style.border = "1px solid red"
-            confirm.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(confirm, error, "Emails do not match!")
             return false
         }
 
         else if (confirm.value == "") { // ensures that confirm cannot be empty. Additionally, it stops emails to match when main email is empty
-            error.innerHTML = "<p>Cannot be empty. Enter an email first before entering.</p>"
-            confirm.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(confirm, error, "Cannot be empty. Enter an email first before entering.")
             return false
         }
 
         else {
-            error.innerHTML = ""
-            email.style.border = ""
-            confirm.style.border = ""
+            showFieldError(confirm, error, "")
             return true
         }
     }
@@ -301,72 +264,38 @@
         let number = phone.value.replace(' ','') // allows input to accept whether user input has space or not after +974
 
         if (isNaN(number.substring(4)) || !number.startsWith('+974') || number.length != 12) { //Currently accepts only Qatar phone numbers
-            error.innerHTML = "<p>Please enter a valid phone number.</p>"
-            phone.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+            showFieldError(phone, error, "Please enter a valid phone number.")
             return false
         }
         else {
-            error.innerHTML = ""
-            phone.style.border = ""
+            showFieldError(phone, error, "")
             return true
         }
     }
-
-    function checkboxValidate() {
-        let checkbox = document.getElementById("check")
-        let notification = document.getElementById("notificationValue")
-
-        if (checkbox.checked) {
-            notification.value = "Yes"
-        }
-        else {
-            notification.value = "No"
-        }
-    }
-
-
-    /* FOR BACKUP OPTIONALS VALIDATION  
-     Validation here changes. If user doesnt enter an email or a phone number
-     no error will pop. However, if they do enter, it still checks if their entered value is valid.
-    */
 
     function b_emailValidate() {
         let email = document.getElementById("b-email")
         let error = document.getElementById("error_b-email")
 
-        if (email.value == "") {
-            error.innerHTML = ""
-            email.style.border = ""
-            return true
-        }
-        else if (email.value.includes('@') || !email.value.includes('.com') || email.value.length < 11) { //validates that the input has @ and .com and 
-            error.innerHTML = "<p>Please enter a valid email.</p>"
-            email.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+        if (email.validity.typeMismatch) {
+            showFieldError(email, error, "Please enter a valid email.")
             return false
         }
-    }
 
+        showFieldError(email, error, "")
+        return true
+    }
 
     function b_phoneValidate() {
         let phone = document.getElementById("b-phone")
         let error = document.getElementById("error_b-phone")
+        let number = phone.value.trim()
 
-        let number = phone.value.replace(' ','') // allows input to accept whether user input has space or not after +974
-
-        if (phone.value.length == 4) {
-            error.innerHTML = ""
-            phone.style.border = ""
-            return true
-        }
-        else if (isNaN(number.substring(4)) || !number.startsWith('+974') || number.length != 12) { //Currently accepts only Qatar phone numbers
-            error.innerHTML = "<p>Please enter a valid phone number.</p>"
-            phone.style.border = "1px solid red"
-            error.style.color = "red"
-            error.style.fontSize = "15px"
+        if (number !== "" && number !== "+974" && !/^\+974 ?[0-9]{8}$/.test(number)) {
+            showFieldError(phone, error, "Please enter a valid phone number.")
             return false
         }
+
+        showFieldError(phone, error, "")
+        return true
     }

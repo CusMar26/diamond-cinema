@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
     <title>Subscribe Diamond Cinema</title>
     <link rel="stylesheet" href="/css/subscribe.css">
     <script src="/js/validation.js" defer></script>
@@ -37,78 +38,80 @@ Project Web Technologies-l10
 
 
 
-    <form action="https://sit.udst.edu.qa/processform.php" method="POST">
+    <form id="subscription-form" novalidate>
+
+        <p class="demo-notice">This is a demonstration form for a university portfolio project.
+            Please use fictional information. No account will be created.</p>
+        <noscript><p class="demo-notice">Enable JavaScript to try the demo.</p></noscript>
 
         <fieldset class="user-information">
             <h1>Account Details</h1>
+            <p>All account fields are required except the newsletter checkbox.</p>
 
             <div>
                 <label for="fname">First Name:</label>
-                <input type="text" id="fname" name="First Name" onblur="fnameValidate()">
+                <input type="text" id="fname" required aria-describedby="error_fname" onblur="fnameValidate()">
                 <span id="error_fname"></span>
             </div>
 
             <div>
                 <label for="lname">Last Name:</label>
-                <input type="text" id="lname" name="Last Name" onblur="lnameValidate()">
+                <input type="text" id="lname" required aria-describedby="error_lname" onblur="lnameValidate()">
                 <span id="error_lname"></span>
             </div>
 
             <div>
                 <label for="DoB">Date of Birth:</label>
-                <input type="date" id="DoB" name="DoB" onblur="DoBValidate()">
+                <input type="date" id="DoB" required aria-describedby="error_DoB" onblur="DoBValidate()">
                 <span id="error_DoB"></span>
             </div>
 
             <div>
                 <label for="Age">Age:</label>
-                <input type="number" id="Age" name="Age" onblur="ageValidate()">
+                <input type="number" id="Age" required aria-describedby="error_age" onblur="ageValidate()">
                 <span id="error_age"></span>
             </div>
 
 
             <div>
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="Username" onblur="usernameValidate()">
+                <input type="text" id="username" required aria-describedby="error_username" onblur="usernameValidate()">
                 <span id="error_username"></span>
             </div>
 
             <div>
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="Password" onblur="passwordValidate()">
+                <input type="password" id="password" required aria-describedby="error_password" onblur="passwordValidate()">
                 <span id="error_password"></span>
             </div>
 
             <div>
                 <label for="confirm-password">Confirm Password:</label>
-                <input type="password" id="confirm-password" onblur="confirm_passwordValidate()">
+                <input type="password" id="confirm-password" required aria-describedby="error_confirm-password" onblur="confirm_passwordValidate()">
                 <span id="error_confirm-password"></span>
             </div>
 
             <div>
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="Email" onblur="emailValidate()" placeholder="xxxx@gmail.com">
+                <input type="email" id="email" required aria-describedby="error_email" onblur="emailValidate()" placeholder="xxxx@gmail.com">
                 <span id="error_email"></span>
             </div>
 
             <div>
                 <label for="confirm-email">Confirm Email Address:</label>
-                <input type="text" id="confirm-email" onblur="confirm_emailValidate()" placeholder="xxxx@gmail.com">
+                <input type="text" id="confirm-email" required aria-describedby="error_confirm-email" onblur="confirm_emailValidate()" placeholder="xxxx@gmail.com">
                 <span id="error_confirm-email"></span>
             </div>
 
             <div>
                 <label for="phone">Phone Number:</label>
-                <input type="tel" id="phone" name="Phone Number" value="+974" onblur="phoneValidate()">
+                <input type="tel" id="phone" required aria-describedby="error_phone" value="+974" onblur="phoneValidate()">
                 <span id="error_phone"></span>
             </div>
             
             <div>
-                <input type="checkbox" id="check" name="Notification Approval" onblur="checkboxValidate()">
+                <input type="checkbox" id="check">
                 <label for="check">Would you like to subscribe to the newsletter</label> <!--update-->
-
-                <input type="hidden" id="notificationValue" name="Notification Approval" value="No">
-                <!-- Because checkbox itself does not return a value when submitted, this was added and is not visible to useers so checkbox will can return a yes or no value-->
             </div>
 
 
@@ -121,14 +124,14 @@ Project Web Technologies-l10
 
             <div>
                 <label for="b-email">Backup Email Address (Optional):</label>
-                <input type="text" id="b-email" name="Backup Email" onblur="b_emailValidate()"
+                <input type="email" id="b-email" aria-describedby="error_b-email" onblur="b_emailValidate()"
                     placeholder="xxxx@gmail.com">
                 <span id="error_b-email"></span>
             </div>
 
             <div>
                 <label for="b-phone">Backup Phone Number (Optional):</label>
-                <input type="text" id="b-phone" name="Backup Phone Number" value="+974" onblur="b_phoneValidate()">
+                <input type="text" id="b-phone" aria-describedby="error_b-phone" value="+974" onblur="b_phoneValidate()">
                 <span id="error_b-phone"></span>
             </div>
 
@@ -136,8 +139,9 @@ Project Web Technologies-l10
         </fieldset>
 
 
-        <input type="submit" id="submit-button" value="SUBSCRIBE" onclick="return mainValidation()">
-        <span id="error_main"></span>
+        <input type="submit" id="submit-button" value="SUBSCRIBE" disabled>
+        <span id="error_main" role="alert"></span>
+        <span id="subscription-status" role="status"></span>
 
 
     </form>

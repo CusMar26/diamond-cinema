@@ -167,6 +167,37 @@ h1{
     
 }
 
+#submit-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.demo-notice,
+#error_main,
+#subscription-status {
+    max-width: min(600px, 100%);
+    text-align: center;
+}
+
+.demo-notice {
+    box-sizing: border-box;
+    padding-inline: 16px;
+}
+
+#error_main:not(:empty),
+#subscription-status:not(:empty) {
+    margin: 0 16px 24px;
+}
+
+form span[id^="error_"]:not(#error_main) {
+    color: #b00020;
+    font-size: 15px;
+}
+
+form input[aria-invalid="true"] {
+    border: 1px solid #b00020;
+}
+
 .user-information div, .backup-information div{
     display: grid;
     grid-template-columns: 150px 1fr;
